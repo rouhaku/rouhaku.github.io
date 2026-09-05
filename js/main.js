@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Static HTML and links remain usable if the dictionary cannot load.
-    if (typeof TRANSLATIONS === 'undefined') return;
+    if (typeof TRANSLATIONS === 'undefined' || !TRANSLATIONS.en) return;
 
     // --- i18n Logic ---
 
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // translations.js has finished generating its stubs. A real dictionary
     // always wins over an alias, so adding e.g. a "zh" dictionary later
     // silently takes precedence rather than being shadowed by the alias.
-    const LOCALE_LOOKUP = {};
+    const LOCALE_LOOKUP = Object.create(null);
     Object.keys(TRANSLATIONS).forEach(key => {
         LOCALE_LOOKUP[key.toLowerCase()] = key;
     });
@@ -85,22 +85,20 @@ document.addEventListener('DOMContentLoaded', () => {
         // Translate regular textual elements
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
-            // Fallback chain: Selected Lang -> English -> Japanese (final safety)
-            const translation = t[key] || TRANSLATIONS['en'][key] || TRANSLATIONS['ja'][key];
+            // Missing strings fall back to English, matching the static HTML.
+            const translation = t[key] || TRANSLATIONS['en'][key];
             if (translation) {
                 el.textContent = translation;
             }
         });
 
         // Set Document Title and Meta Description.
-        // Same fallback chain as the elements above: without it, a locale that
-        // omits one of these keys keeps the Japanese text written into
-        // index.html. en-AU/en-CA/en-GB carry no page_title, and only en and ja
-        // carry a meta_description.
-        const pageTitle = t['page_title'] || TRANSLATIONS['en']['page_title'] || TRANSLATIONS['ja']['page_title'];
+        // Regional dictionaries may omit these keys; English remains the
+        // fallback for the page metadata as well as the visible text.
+        const pageTitle = t['page_title'] || TRANSLATIONS['en']['page_title'];
         if (pageTitle) document.title = pageTitle;
         const descriptionMeta = document.querySelector('meta[name="description"]');
-        const description = t['meta_description'] || TRANSLATIONS['en']['meta_description'] || TRANSLATIONS['ja']['meta_description'];
+        const description = t['meta_description'] || TRANSLATIONS['en']['meta_description'];
         if (descriptionMeta && description) {
             descriptionMeta.setAttribute('content', description);
         }
@@ -210,7 +208,164 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    const currentLang = getLanguage();
-    applyTranslations(currentLang);
-    applyStoreLinks(currentLang);
+    // Autonyms are explicit so every option remains readable even where
+    // Intl.DisplayNames is unavailable or does not support the chosen locale.
+    const LANGUAGE_NAMES = {
+        "ar": "العربية",
+        "bn": "বাংলা",
+        "ca": "Català",
+        "cs": "Čeština",
+        "da": "Dansk",
+        "de": "Deutsch",
+        "el": "Ελληνικά",
+        "en": "English (United States)",
+        "en-AU": "English (Australia)",
+        "en-CA": "English (Canada)",
+        "en-GB": "English (United Kingdom)",
+        "es": "Español (España)",
+        "es-MX": "Español (México)",
+        "fi": "Suomi",
+        "fr": "Français (France)",
+        "fr-CA": "Français (Canada)",
+        "gu": "ગુજરાતી",
+        "he": "עברית",
+        "hi": "हिन्दी",
+        "hr": "Hrvatski",
+        "hu": "Magyar",
+        "id": "Bahasa Indonesia",
+        "it": "Italiano",
+        "ja": "日本語",
+        "kn": "ಕನ್ನಡ",
+        "ko": "한국어",
+        "ml": "മലയാളം",
+        "mr": "मराठी",
+        "ms": "Bahasa Melayu",
+        "nb": "Norsk bokmål",
+        "nl": "Nederlands",
+        "or": "ଓଡ଼ିଆ",
+        "pa": "ਪੰਜਾਬੀ",
+        "pl": "Polski",
+        "pt": "Português (Portugal)",
+        "pt-BR": "Português (Brasil)",
+        "ro": "Română",
+        "ru": "Русский",
+        "sk": "Slovenčina",
+        "sl": "Slovenščina",
+        "sv": "Svenska",
+        "ta": "தமிழ்",
+        "te": "తెలుగు",
+        "th": "ไทย",
+        "tr": "Türkçe",
+        "uk": "Українська",
+        "ur": "اردو",
+        "vi": "Tiếng Việt",
+        "zh-Hans": "中文（简体）",
+        "zh-Hant": "中文（繁體）"
+    };
+    const languageSelect = document.getElementById('language-select');
+    const languageSwitcher = document.querySelector('.language-switcher');
+    const applyLanguage = (lang) => {
+        applyTranslations(lang);
+        applyStoreLinks(lang);
+        if (languageSelect) languageSelect.value = lang;
+    };
+
+    // Keep the last complete render so a failed update cannot mix languages.
+    // Restoration uses saved DOM values, without running the dictionary again.
+    const captureState = () => ({
+        texts: Array.from(document.querySelectorAll('[data-i18n]'), element => ({element, text: element.textContent})),
+        title: document.title,
+        description: document.querySelector('meta[name="description"]')?.getAttribute('content'),
+        lang: document.documentElement.lang,
+        dir: document.documentElement.dir,
+        links: Array.from(document.querySelectorAll('[data-app-store]'), element => {
+            const note = element.querySelector('[data-store-language]');
+            return {element, href: element.getAttribute('href'), note,
+                noteText: note?.textContent, noteLang: note?.lang, noteHidden: note?.hidden};
+        }),
+        selection: languageSelect?.value,
+        url: window.location.href,
+        historyState: window.history.state
+    });
+    const restoreState = (state, restoreURL = true) => {
+        state.texts.forEach(({element, text}) => { element.textContent = text; });
+        document.title = state.title;
+        const descriptionMeta = document.querySelector('meta[name="description"]');
+        if (descriptionMeta && state.description !== undefined) descriptionMeta.setAttribute('content', state.description);
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.dir;
+        state.links.forEach(({element, href, note, noteText, noteLang, noteHidden}) => {
+            element.setAttribute('href', href);
+            if (note) {
+                note.textContent = noteText;
+                note.lang = noteLang;
+                note.hidden = noteHidden;
+            }
+        });
+        if (languageSelect) languageSelect.value = state.selection;
+        if (restoreURL && window.location.href !== state.url) {
+            window.history.replaceState(state.historyState, '', state.url);
+        }
+    };
+    const hideLanguageSwitcher = () => {
+        if (languageSelect) languageSelect.disabled = true;
+        if (languageSwitcher) languageSwitcher.hidden = true;
+    };
+    const recoverState = (state, restoreURL = true) => {
+        try { restoreState(state, restoreURL); }
+        catch (_) { hideLanguageSwitcher(); }
+    };
+
+    let initialState;
+    let currentState;
+    try {
+        initialState = captureState();
+        if (languageSelect && languageSwitcher) {
+            Object.entries(LANGUAGE_NAMES).forEach(([locale, name]) => {
+                if (!TRANSLATIONS[locale]) return;
+                const option = document.createElement('option');
+                option.value = locale;
+                option.textContent = name;
+                option.lang = locale;
+                option.dir = ['ar', 'he', 'ur'].includes(locale) ? 'rtl' : 'ltr';
+                languageSelect.appendChild(option);
+            });
+        }
+        applyLanguage(getLanguage());
+        currentState = captureState();
+    }
+    catch (_) {
+        if (initialState) recoverState(initialState, false);
+        hideLanguageSwitcher();
+        return;
+    }
+
+    // Expose the control only after the dictionary and initial render succeed.
+    if (languageSelect && languageSwitcher) {
+        languageSelect.addEventListener('change', () => {
+            // The native select has already changed; keep its last successful
+            // value while preserving any intervening query/hash navigation.
+            const previousState = {...currentState, url: window.location.href, historyState: window.history.state};
+            try {
+                const lang = resolveLanguage(languageSelect.value) || 'en';
+                applyLanguage(lang);
+                const url = new URL(window.location.href);
+                url.searchParams.set('lang', lang);
+                window.history.replaceState(window.history.state, '', url.href);
+                currentState = captureState();
+            }
+            catch (_) { recoverState(previousState); }
+        });
+        languageSelect.disabled = false;
+        languageSwitcher.hidden = false;
+    }
+
+    // Back/forward within this document can restore a different lang query.
+    window.addEventListener('popstate', () => {
+        try {
+            applyLanguage(getLanguage());
+            currentState = captureState();
+        }
+        catch (_) { recoverState(currentState); }
+    });
 });

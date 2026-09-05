@@ -1,5 +1,6 @@
 const TRANSLATIONS = {
     ja: {
+        "language_label": "言語",
         "page_title": "Way Works | iOSアプリ",
         "meta_description": "Way Works - 動画編集とネットワーク診断のためのiOSアプリ。",
         "nav_title": "Way Works",
@@ -20,6 +21,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. All rights reserved."
     },
     en: {
+        "language_label": "Language",
         "page_title": "Way Works | iOS Apps",
         "meta_description": "Way Works - iOS apps for video editing and network diagnostics.",
         "nav_title": "Way Works",
@@ -43,6 +45,7 @@ const TRANSLATIONS = {
     "en-CA": { "nav_subtitle": "iOS apps for video editing and network diagnostics.", "packetloss_status": "Updates suspended since February for design overhaul and account migration.", "videncobox_status": "Improved video exports and saving edited images, and fixed related issues. Improved stability when importing files and using folder lock." },
     "en-GB": { "nav_subtitle": "iOS apps for video editing and network diagnostics.", "packetloss_status": "Updates temporarily halted for Apple Guideline alignment and account migration.", "videncobox_status": "Improved video exports and saving edited images, and fixed related issues. Improved stability when importing files and using folder lock." },
     "fr": {
+        "language_label": "Langue",
         "page_title": "Way Works | Apps iOS",
         "nav_subtitle": "Des apps iOS pour le montage vidéo et le diagnostic réseau.",
         "status_label": "État du développement",
@@ -59,6 +62,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Tous droits réservés."
     },
     "de": {
+        "language_label": "Sprache",
         "page_title": "Way Works | iOS-Apps",
         "nav_subtitle": "iOS-Apps für Videobearbeitung und Netzwerkdiagnose.",
         "status_label": "Entwicklungsstatus",
@@ -75,6 +79,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Alle Rechte vorbehalten."
     },
     "it": {
+        "language_label": "Lingua",
         "page_title": "Way Works | App iOS",
         "nav_subtitle": "App iOS per il montaggio video e la diagnostica di rete.",
         "status_label": "Stato dello sviluppo",
@@ -91,6 +96,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Tutti i diritti riservati."
     },
     "es": {
+        "language_label": "Idioma",
         "page_title": "Way Works | Apps para iOS",
         "nav_subtitle": "Apps para iOS de edición de vídeo y diagnóstico de redes.",
         "status_label": "Estado de desarrollo",
@@ -107,6 +113,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Todos los derechos reservados."
     },
     "ca": {
+        "language_label": "Llengua",
         "page_title": "Way Works | Apps per a iOS",
         "nav_subtitle": "Apps per a iOS d’edició de vídeo i diagnòstic de xarxes.",
         "status_label": "Estat de desenvolupament",
@@ -123,6 +130,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Tots els drets reservats."
     },
     "pt": {
+        "language_label": "Idioma",
         "page_title": "Way Works | Apps para iOS",
         "nav_subtitle": "Apps para iOS de edição de vídeo e diagnóstico de redes.",
         "status_label": "Estado de desenvolvimento",
@@ -139,6 +147,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Todos os direitos reservados."
     },
     "ru": {
+        "language_label": "Язык",
         "page_title": "Way Works | Приложения для iOS",
         "nav_subtitle": "Приложения для iOS для редактирования видео и диагностики сети.",
         "status_label": "Статус разработки",
@@ -155,6 +164,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Все права защищены."
     },
     "ko": {
+        "language_label": "언어",
         "page_title": "Way Works | iOS 앱",
         "nav_subtitle": "동영상 편집과 네트워크 진단을 위한 iOS 앱.",
         "status_label": "개발 현황",
@@ -171,6 +181,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. 모든 권리 보유."
     },
     "zh-Hans": {
+        "language_label": "语言",
         "page_title": "Way Works | iOS 应用",
         "nav_subtitle": "用于视频编辑和网络诊断的 iOS 应用。",
         "status_label": "开发状态",
@@ -187,6 +198,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. 版权所有。"
     },
     "zh-Hant": {
+        "language_label": "語言",
         "page_title": "Way Works | iOS App",
         "nav_subtitle": "用於影片編輯和網路診斷的 iOS App。",
         "status_label": "開發狀態",
@@ -203,6 +215,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. 版權所有。"
     },
     "ar": {
+        "language_label": "اللغة",
         "page_title": "Way Works | تطبيقات iOS",
         "nav_subtitle": "تطبيقات iOS لتحرير الفيديو وتشخيص الشبكات.",
         "status_label": "حالة التطوير",
@@ -219,6 +232,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. جميع الحقوق محفوظة."
     },
     "he": {
+        "language_label": "שפה",
         "page_title": "Way Works | אפליקציות ל-iOS",
         "nav_subtitle": "אפליקציות ל-iOS לעריכת וידאו ולאבחון רשתות.",
         "status_label": "סטטוס פיתוח",
@@ -235,6 +249,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. כל הזכויות שמורות."
     },
     "nl": {
+        "language_label": "Taal",
         "page_title": "Way Works | iOS-apps",
         "nav_subtitle": "iOS-apps voor videobewerking en netwerkdiagnose.",
         "status_label": "Ontwikkelingsstatus",
@@ -251,6 +266,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Alle rechten voorbehouden."
     },
     "sv": {
+        "language_label": "Språk",
         "page_title": "Way Works | iOS-appar",
         "nav_subtitle": "iOS-appar för videoredigering och nätverksdiagnostik.",
         "status_label": "Utvecklingsstatus",
@@ -267,6 +283,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Alla rättigheter förbehållna."
     },
     "fi": {
+        "language_label": "Kieli",
         "page_title": "Way Works | iOS-apit",
         "nav_subtitle": "iOS-apit videoiden muokkaukseen ja verkon diagnostiikkaan.",
         "status_label": "Kehitystila",
@@ -283,6 +300,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Kaikki oikeudet pidätetään."
     },
     "da": {
+        "language_label": "Sprog",
         "page_title": "Way Works | iOS-apps",
         "nav_subtitle": "iOS-apps til videoredigering og netværksdiagnostik.",
         "status_label": "Udviklingsstatus",
@@ -299,6 +317,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Alle rettigheder forbeholdes."
     },
     "nb": {
+        "language_label": "Språk",
         "page_title": "Way Works | iOS-apper",
         "nav_subtitle": "iOS-apper for videoredigering og nettverksdiagnostikk.",
         "status_label": "Utviklingsstatus",
@@ -315,6 +334,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Med enerett."
     },
     "pl": {
+        "language_label": "Język",
         "page_title": "Way Works | Aplikacje na iOS",
         "nav_subtitle": "Aplikacje na iOS do edycji wideo i diagnostyki sieci.",
         "status_label": "Status rozwoju",
@@ -331,6 +351,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Wszelkie prawa zastrzeżone."
     },
     "tr": {
+        "language_label": "Dil",
         "page_title": "Way Works | iOS Uygulamaları",
         "nav_subtitle": "Video düzenleme ve ağ tanılama için iOS uygulamaları.",
         "status_label": "Geliştirme Durumu",
@@ -347,6 +368,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Tüm hakları saklıdır."
     },
     "th": {
+        "language_label": "ภาษา",
         "page_title": "Way Works | แอป iOS",
         "nav_subtitle": "แอป iOS สำหรับตัดต่อวิดีโอและวินิจฉัยเครือข่าย",
         "status_label": "สถานะการพัฒนา",
@@ -363,6 +385,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. สงวนลิขสิทธิ์"
     },
     "vi": {
+        "language_label": "Ngôn ngữ",
         "page_title": "Way Works | Ứng dụng iOS",
         "nav_subtitle": "Ứng dụng iOS để chỉnh sửa video và chẩn đoán mạng.",
         "status_label": "Trạng thái phát triển",
@@ -379,6 +402,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Bảo lưu mọi quyền."
     },
     "id": {
+        "language_label": "Bahasa",
         "page_title": "Way Works | Aplikasi iOS",
         "nav_subtitle": "Aplikasi iOS untuk mengedit video dan mendiagnosis jaringan.",
         "status_label": "Status Pengembangan",
@@ -395,6 +419,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Semua hak dilindungi undang-undang."
     },
     "ms": {
+        "language_label": "Bahasa",
         "page_title": "Way Works | Aplikasi iOS",
         "nav_subtitle": "Aplikasi iOS untuk penyuntingan video dan diagnostik rangkaian.",
         "status_label": "Status Pembangunan",
@@ -411,6 +436,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Hak cipta terpelihara."
     },
     "hi": {
+        "language_label": "भाषा",
         "page_title": "Way Works | iOS ऐप्स",
         "nav_subtitle": "वीडियो संपादन और नेटवर्क जाँच के लिए iOS ऐप्स।",
         "status_label": "विकास की स्थिति",
@@ -427,6 +453,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. सर्वाधिकार सुरक्षित।"
     },
     "bn": {
+        "language_label": "ভাষা",
         "page_title": "Way Works | iOS অ্যাপ",
         "nav_subtitle": "ভিডিও সম্পাদনা ও নেটওয়ার্ক পরীক্ষা করার জন্য iOS অ্যাপ।",
         "status_label": "উন্নয়ন স্থিতি",
@@ -443,6 +470,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. সর্বস্বত্ব সংরক্ষিত।"
     },
     "gu": {
+        "language_label": "ભાષા",
         "page_title": "Way Works | iOS ઍપ્સ",
         "nav_subtitle": "વીડિયો સંપાદન અને નેટવર્ક નિદાન માટેની iOS ઍપ્સ.",
         "status_label": "વિકાસની સ્થિતિ",
@@ -459,6 +487,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. સર્વાધિકાર સુરક્ષિત."
     },
     "kn": {
+        "language_label": "ಭಾಷೆ",
         "page_title": "Way Works | iOS ಆ್ಯಪ್‌ಗಳು",
         "nav_subtitle": "ವೀಡಿಯೊ ಸಂಪಾದನೆ ಮತ್ತು ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆಗಳ ಪರಿಶೀಲನೆಗಾಗಿ iOS ಆ್ಯಪ್‌ಗಳು.",
         "status_label": "ಅಭಿವೃದ್ಧಿ ಸ್ಥಿತಿ",
@@ -475,6 +504,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. ಎಲ್ಲಾ ಹಕ್ಕುಗಳನ್ನು ಕಾಯ್ದಿರಿಸಲಾಗಿದೆ."
     },
     "ml": {
+        "language_label": "ഭാഷ",
         "page_title": "Way Works | iOS ആപ്പുകൾ",
         "nav_subtitle": "വീഡിയോ എഡിറ്റിങ്ങിനും നെറ്റ്‌വർക്ക് പരിശോധനയ്ക്കുമുള്ള iOS ആപ്പുകൾ.",
         "status_label": "വികസന നില",
@@ -491,6 +521,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം."
     },
     "mr": {
+        "language_label": "भाषा",
         "page_title": "Way Works | iOS ॲप्स",
         "nav_subtitle": "व्हिडिओ संपादन आणि नेटवर्क तपासणीसाठी iOS ॲप्स.",
         "status_label": "विकास स्थिती",
@@ -507,6 +538,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. सर्व हक्क राखीव."
     },
     "or": {
+        "language_label": "ଭାଷା",
         "page_title": "Way Works | iOS ଆପ୍",
         "nav_subtitle": "ଭିଡିଓ ସମ୍ପାଦନା ଏବଂ ନେଟୱାର୍କ ଯାଞ୍ଚ ପାଇଁ iOS ଆପ୍।",
         "status_label": "ବିକାଶ ସ୍ଥିତି",
@@ -523,6 +555,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. ସମସ୍ତ ଅଧିକାର ସଂରକ୍ଷିତ।"
     },
     "pa": {
+        "language_label": "ਭਾਸ਼ਾ",
         "page_title": "Way Works | iOS ਐਪਾਂ",
         "nav_subtitle": "ਵੀਡੀਓ ਸੰਪਾਦਨ ਅਤੇ ਨੈੱਟਵਰਕ ਜਾਂਚ ਲਈ iOS ਐਪਾਂ।",
         "status_label": "ਵਿਕਾਸ ਸਥਿਤੀ",
@@ -539,6 +572,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।"
     },
     "ta": {
+        "language_label": "மொழி",
         "page_title": "Way Works | iOS செயலிகள்",
         "nav_subtitle": "வீடியோ திருத்தம் மற்றும் நெட்வொர்க் பரிசோதனைக்கான iOS செயலிகள்.",
         "status_label": "மேம்பாட்டு நிலை",
@@ -555,6 +589,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
     },
     "te": {
+        "language_label": "భాష",
         "page_title": "Way Works | iOS యాప్‌లు",
         "nav_subtitle": "వీడియో సవరణ మరియు నెట్‌వర్క్ సమస్యల నిర్ధారణ కోసం iOS యాప్‌లు.",
         "status_label": "అభివృద్ధి స్థితి",
@@ -571,6 +606,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. అన్ని హక్కులు రిజర్వ్ చేయబడ్డాయి."
     },
     "ur": {
+        "language_label": "زبان",
         "page_title": "Way Works | iOS ایپس",
         "nav_subtitle": "ویڈیو ایڈیٹنگ اور نیٹ ورک کی جانچ کے لیے iOS ایپس۔",
         "status_label": "ترقی کی صورتحال",
@@ -587,6 +623,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. جملہ حقوق محفوظ ہیں۔"
     },
     "cs": {
+        "language_label": "Jazyk",
         "page_title": "Way Works | Aplikace pro iOS",
         "nav_subtitle": "Aplikace pro iOS pro úpravu videa a diagnostiku sítě.",
         "status_label": "Stav vývoje",
@@ -603,6 +640,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Všechna práva vyhrazena."
     },
     "el": {
+        "language_label": "Γλώσσα",
         "page_title": "Way Works | Εφαρμογές iOS",
         "nav_subtitle": "Εφαρμογές iOS για επεξεργασία βίντεο και διαγνωστικό έλεγχο δικτύου.",
         "status_label": "Κατάσταση Ανάπτυξης",
@@ -619,6 +657,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Με επιφύλαξη παντός δικαιώματος."
     },
     "hr": {
+        "language_label": "Jezik",
         "page_title": "Way Works | Aplikacije za iOS",
         "nav_subtitle": "Aplikacije za iOS za uređivanje videozapisa i dijagnostiku mreže.",
         "status_label": "Status razvoja",
@@ -635,6 +674,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Sva prava pridržana."
     },
     "hu": {
+        "language_label": "Nyelv",
         "page_title": "Way Works | iOS-alkalmazások",
         "nav_subtitle": "iOS-alkalmazások videószerkesztéshez és hálózati diagnosztikához.",
         "status_label": "Fejlesztési állapot",
@@ -651,6 +691,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Minden jog fenntartva."
     },
     "ro": {
+        "language_label": "Limbă",
         "page_title": "Way Works | Aplicații iOS",
         "nav_subtitle": "Aplicații iOS pentru editare video și diagnosticarea rețelei.",
         "status_label": "Starea dezvoltării",
@@ -667,6 +708,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Toate drepturile rezervate."
     },
     "sk": {
+        "language_label": "Jazyk",
         "page_title": "Way Works | Aplikácie pre iOS",
         "nav_subtitle": "Aplikácie pre iOS na úpravu videa a diagnostiku siete.",
         "status_label": "Stav vývoja",
@@ -683,6 +725,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Všetky práva vyhradené."
     },
     "sl": {
+        "language_label": "Jezik",
         "page_title": "Way Works | Aplikacije za iOS",
         "nav_subtitle": "Aplikacije za iOS za urejanje videoposnetkov in diagnostiko omrežja.",
         "status_label": "Stanje razvoja",
@@ -699,6 +742,7 @@ const TRANSLATIONS = {
         "copyright": "© 2026 Way Works. Vse pravice pridržane."
     },
     "uk": {
+        "language_label": "Мова",
         "page_title": "Way Works | Застосунки для iOS",
         "nav_subtitle": "Застосунки для iOS для редагування відео та діагностики мережі.",
         "status_label": "Статус розробки",

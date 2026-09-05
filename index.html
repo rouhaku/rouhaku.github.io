@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <title>Way Works | iOSアプリ</title>
-    <meta name="description" content="Way Works の iOS アプリ。VidEncoBox の動画編集・変換・圧縮と、PacketLoss &amp; SpeedScan のネットワーク診断。">
+    <title>Way Works | iOS Apps</title>
+    <meta name="description" content="Way Works - iOS apps for video editing and network diagnostics.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet">
     <link rel="icon" href="assets/videncobox_icon.webp" type="image/webp">
-    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/style.css">
     <script src="js/translations.js" defer></script>
     <script src="js/main.js" defer></script>
@@ -20,7 +20,11 @@
         <header class="site-header">
             <h1 data-i18n="nav_title">Way Works</h1>
             <a class="header-link" href="#videncobox">VidEncoBox <span aria-hidden="true">↘</span></a>
-            <p class="subtitle" data-i18n="nav_subtitle">動画編集とネットワーク診断のためのiOSアプリ。</p>
+            <p class="subtitle" data-i18n="nav_subtitle">iOS apps for video editing and network diagnostics.</p>
+            <div class="language-switcher" hidden>
+                <label for="language-select" data-i18n="language_label">Language</label>
+                <select id="language-select" name="lang" disabled></select>
+            </div>
         </header>
 
         <main>
@@ -28,7 +32,7 @@
                 <article class="app-card featured-app" id="videncobox" aria-labelledby="videncobox-title">
                     <div class="app-heading">
                         <h2 class="app-name" id="videncobox-title" data-i18n="videncobox_name">VidEncoBox</h2>
-                        <p class="app-tagline" data-i18n="videncobox_tagline">動画変換・編集・圧縮ツール</p>
+                        <p class="app-tagline" data-i18n="videncobox_tagline">Video conversion, editing, and compression tool</p>
                     </div>
                     <picture class="app-art">
                         <source srcset="assets/videncobox_icon.webp" type="image/webp">
@@ -36,45 +40,45 @@
                     </picture>
                     <div class="status-section">
                         <div class="status-header">
-                            <span class="status-label" data-i18n="status_label">開発状況</span>
-                            <span class="status-badge active" data-i18n="status_active">公開中</span>
+                            <span class="status-label" data-i18n="status_label">Development Status</span>
+                            <span class="status-badge active" data-i18n="status_active">Available</span>
                         </div>
                         <div class="version-info">
-                            <span data-i18n="latest_version">最新：</span>
+                            <span data-i18n="latest_version">Latest:</span>
                             <bdi class="release-version">v2.1.1</bdi>
                         </div>
-                        <p class="status-text" data-i18n="videncobox_status">動画の書き出しと画像編集の保存の動作を改善し、不具合を修正しました。ファイルの取り込みとフォルダロック利用時の安定性を向上しました。</p>
-                        <a class="store-link" data-app-store="videncobox" href="https://apps.apple.com/jp/app/id6756685145?l=ja"><span data-i18n="download_app">App Storeで見る</span><span aria-hidden="true">↗</span></a>
+                        <p class="status-text" data-i18n="videncobox_status">Improved video exports and saving edited images, and fixed related issues. Improved stability when importing files and using folder lock.</p>
+                        <a class="store-link" data-app-store="videncobox" href="https://apps.apple.com/us/app/id6756685145?l=en"><span data-i18n="download_app">View on the App Store</span><span aria-hidden="true">↗</span></a>
                         <div class="card-links">
-                            <a href="https://rouhaku.github.io/VidEncoBox-Privacy-Policy-Pages/" class="card-link privacy-link" data-app="videncobox" data-i18n="privacy_policy">プライバシーポリシー</a>
-                            <a href="https://forms.gle/36QmfxV3Cooq11uP8" class="card-link contact-link" data-app="videncobox" data-i18n="contact">お問い合わせ</a>
+                            <a href="https://rouhaku.github.io/VidEncoBox-Privacy-Policy-Pages/" class="card-link privacy-link" data-app="videncobox" data-i18n="privacy_policy">Privacy Policy</a>
+                            <a href="https://forms.gle/36QmfxV3Cooq11uP8" class="card-link contact-link" data-app="videncobox" data-i18n="contact">Contact</a>
                         </div>
                     </div>
                 </article>
 
                 <article class="app-card secondary-app" aria-labelledby="packetloss-title">
+                    <div class="app-heading">
+                        <h2 class="app-name" id="packetloss-title" data-i18n="packetloss_name">PacketLoss &amp; SpeedScan</h2>
+                        <p class="app-tagline" data-i18n="packetloss_tagline">Real-time network quality measurement and visualization tool</p>
+                    </div>
                     <picture class="app-art">
                         <source srcset="assets/packetloss_icon.webp" type="image/webp">
                         <img src="assets/packetloss_icon.png" alt="" class="app-icon" width="160" height="160" loading="lazy" decoding="async">
                     </picture>
-                    <div class="app-heading">
-                        <h2 class="app-name" id="packetloss-title" data-i18n="packetloss_name">PacketLoss &amp; SpeedScan</h2>
-                        <p class="app-tagline" data-i18n="packetloss_tagline">ネットワーク品質のリアルタイム計測・可視化ツール</p>
-                    </div>
                     <div class="status-section">
                         <div class="status-header">
-                            <span class="status-label" data-i18n="status_label">開発状況</span>
-                            <span class="status-badge pending" data-i18n="status_pending">検討中</span>
+                            <span class="status-label" data-i18n="status_label">Development Status</span>
+                            <span class="status-badge pending" data-i18n="status_pending">Under Consideration</span>
                         </div>
-                        <p class="status-text" data-i18n="packetloss_status">Apple ガイドラインへの適合に必要なデザインの全面刷新、および VPN 機能の継続に必要な組織アカウントへの移行を含めた対応方針を検討中のため、2月以降のアップデートを一時停止しております。</p>
                         <div class="version-info">
-                            <span data-i18n="latest_version">最新：</span> <bdi>v5.3.0</bdi>
+                            <span data-i18n="latest_version">Latest:</span> <bdi>v5.3.0</bdi>
                             <time datetime="2026-01-27" dir="ltr">2026/1/27</time>
                         </div>
+                        <p class="status-text" data-i18n="packetloss_status">Updates have been suspended since February while we consider how best to respond, including a complete design overhaul for Apple Guideline compliance and the organization account migration required for the continuation of VPN functionality.</p>
+                        <a class="store-link" data-app-store="packetloss" href="https://apps.apple.com/us/app/id6749448167?l=en"><span data-i18n="download_app">View on the App Store</span><span data-store-language hidden></span><span aria-hidden="true">↗</span></a>
                         <div class="card-links">
-                            <a class="store-link" data-app-store="packetloss" href="https://apps.apple.com/jp/app/packetloss-speedscan/id6749448167?l=ja"><span data-i18n="download_app">App Storeで見る</span><span data-store-language hidden></span><span aria-hidden="true">↗</span></a>
-                            <a href="https://rouhaku.github.io/PacketLoss-SpeedScan-Privacy-Policy-Pages/" class="card-link privacy-link" data-app="packetloss" data-i18n="privacy_policy">プライバシーポリシー</a>
-                            <a href="https://forms.gle/rtELZUBH3G62QxMu5" class="card-link contact-link" data-app="packetloss" data-i18n="contact">お問い合わせ</a>
+                            <a href="https://rouhaku.github.io/PacketLoss-SpeedScan-Privacy-Policy-Pages/" class="card-link privacy-link" data-app="packetloss" data-i18n="privacy_policy">Privacy Policy</a>
+                            <a href="https://forms.gle/rtELZUBH3G62QxMu5" class="card-link contact-link" data-app="packetloss" data-i18n="contact">Contact</a>
                         </div>
                     </div>
                 </article>
@@ -82,7 +86,7 @@
         </main>
 
         <footer class="footer">
-            <p class="copyright" data-i18n="copyright">&copy; 2026 Way Works. All rights reserved.</p>
+            <p class="copyright" data-i18n="copyright">© 2026 Way Works. All rights reserved.</p>
         </footer>
     </div>
 </body>
