@@ -208,59 +208,59 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // Autonyms are explicit so every option remains readable even where
-    // Intl.DisplayNames is unavailable or does not support the chosen locale.
+    // Explicit English names and autonyms make the alphabetical order clear
+    // without depending on Intl.DisplayNames locale coverage.
     const LANGUAGE_NAMES = {
-        "ar": "العربية",
-        "bn": "বাংলা",
-        "ca": "Català",
-        "cs": "Čeština",
-        "da": "Dansk",
-        "de": "Deutsch",
-        "el": "Ελληνικά",
-        "en": "English (United States)",
-        "en-AU": "English (Australia)",
-        "en-CA": "English (Canada)",
-        "en-GB": "English (United Kingdom)",
-        "es": "Español (España)",
-        "es-MX": "Español (México)",
-        "fi": "Suomi",
-        "fr": "Français (France)",
-        "fr-CA": "Français (Canada)",
-        "gu": "ગુજરાતી",
-        "he": "עברית",
-        "hi": "हिन्दी",
-        "hr": "Hrvatski",
-        "hu": "Magyar",
-        "id": "Bahasa Indonesia",
-        "it": "Italiano",
-        "ja": "日本語",
-        "kn": "ಕನ್ನಡ",
-        "ko": "한국어",
-        "ml": "മലയാളം",
-        "mr": "मराठी",
-        "ms": "Bahasa Melayu",
-        "nb": "Norsk bokmål",
-        "nl": "Nederlands",
-        "or": "ଓଡ଼ିଆ",
-        "pa": "ਪੰਜਾਬੀ",
-        "pl": "Polski",
-        "pt": "Português (Portugal)",
-        "pt-BR": "Português (Brasil)",
-        "ro": "Română",
-        "ru": "Русский",
-        "sk": "Slovenčina",
-        "sl": "Slovenščina",
-        "sv": "Svenska",
-        "ta": "தமிழ்",
-        "te": "తెలుగు",
-        "th": "ไทย",
-        "tr": "Türkçe",
-        "uk": "Українська",
-        "ur": "اردو",
-        "vi": "Tiếng Việt",
-        "zh-Hans": "中文（简体）",
-        "zh-Hant": "中文（繁體）"
+        "ar": {"english": "Arabic", "native": "العربية"},
+        "bn": {"english": "Bengali", "native": "বাংলা"},
+        "ca": {"english": "Catalan", "native": "Català"},
+        "cs": {"english": "Czech", "native": "Čeština"},
+        "da": {"english": "Danish", "native": "Dansk"},
+        "de": {"english": "German", "native": "Deutsch"},
+        "el": {"english": "Greek", "native": "Ελληνικά"},
+        "en": {"english": "English (United States)", "native": ""},
+        "en-AU": {"english": "English (Australia)", "native": ""},
+        "en-CA": {"english": "English (Canada)", "native": ""},
+        "en-GB": {"english": "English (United Kingdom)", "native": ""},
+        "es": {"english": "Spanish, Spain", "native": "Español"},
+        "es-MX": {"english": "Spanish, Mexico", "native": "Español"},
+        "fi": {"english": "Finnish", "native": "Suomi"},
+        "fr": {"english": "French, France", "native": "Français"},
+        "fr-CA": {"english": "French, Canada", "native": "Français"},
+        "gu": {"english": "Gujarati", "native": "ગુજરાતી"},
+        "he": {"english": "Hebrew", "native": "עברית"},
+        "hi": {"english": "Hindi", "native": "हिन्दी"},
+        "hr": {"english": "Croatian", "native": "Hrvatski"},
+        "hu": {"english": "Hungarian", "native": "Magyar"},
+        "id": {"english": "Indonesian", "native": "Bahasa Indonesia"},
+        "it": {"english": "Italian", "native": "Italiano"},
+        "ja": {"english": "Japanese", "native": "日本語"},
+        "kn": {"english": "Kannada", "native": "ಕನ್ನಡ"},
+        "ko": {"english": "Korean", "native": "한국어"},
+        "ml": {"english": "Malayalam", "native": "മലയാളം"},
+        "mr": {"english": "Marathi", "native": "मराठी"},
+        "ms": {"english": "Malay", "native": "Bahasa Melayu"},
+        "nb": {"english": "Norwegian Bokmål", "native": "Norsk bokmål"},
+        "nl": {"english": "Dutch", "native": "Nederlands"},
+        "or": {"english": "Odia", "native": "ଓଡ଼ିଆ"},
+        "pa": {"english": "Punjabi", "native": "ਪੰਜਾਬੀ"},
+        "pl": {"english": "Polish", "native": "Polski"},
+        "pt": {"english": "Portuguese, Portugal", "native": "Português"},
+        "pt-BR": {"english": "Portuguese, Brazil", "native": "Português"},
+        "ro": {"english": "Romanian", "native": "Română"},
+        "ru": {"english": "Russian", "native": "Русский"},
+        "sk": {"english": "Slovak", "native": "Slovenčina"},
+        "sl": {"english": "Slovenian", "native": "Slovenščina"},
+        "sv": {"english": "Swedish", "native": "Svenska"},
+        "ta": {"english": "Tamil", "native": "தமிழ்"},
+        "te": {"english": "Telugu", "native": "తెలుగు"},
+        "th": {"english": "Thai", "native": "ไทย"},
+        "tr": {"english": "Turkish", "native": "Türkçe"},
+        "uk": {"english": "Ukrainian", "native": "Українська"},
+        "ur": {"english": "Urdu", "native": "اردو"},
+        "vi": {"english": "Vietnamese", "native": "Tiếng Việt"},
+        "zh-Hans": {"english": "Chinese, Simplified", "native": "简体中文"},
+        "zh-Hant": {"english": "Chinese, Traditional", "native": "繁體中文"}
     };
     const languageSelect = document.getElementById('language-select');
     const languageSwitcher = document.querySelector('.language-switcher');
@@ -321,15 +321,17 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
         initialState = captureState();
         if (languageSelect && languageSwitcher) {
-            Object.entries(LANGUAGE_NAMES).forEach(([locale, name]) => {
-                if (!TRANSLATIONS[locale]) return;
-                const option = document.createElement('option');
-                option.value = locale;
-                option.textContent = name;
-                option.lang = locale;
-                option.dir = ['ar', 'he', 'ur'].includes(locale) ? 'rtl' : 'ltr';
-                languageSelect.appendChild(option);
-            });
+            Object.entries(LANGUAGE_NAMES)
+                .sort(([, a], [, b]) => a.english.localeCompare(b.english, 'en'))
+                .forEach(([locale, name]) => {
+                    if (!TRANSLATIONS[locale]) return;
+                    const option = document.createElement('option');
+                    option.value = locale;
+                    option.textContent = name.native ? `${name.english} (${name.native})` : name.english;
+                    option.lang = 'en';
+                    option.dir = 'ltr';
+                    languageSelect.appendChild(option);
+                });
         }
         applyLanguage(getLanguage());
         currentState = captureState();
