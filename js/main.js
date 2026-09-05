@@ -1,4 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Static HTML and links remain usable if the dictionary cannot load.
+    if (typeof TRANSLATIONS === 'undefined') return;
+
     // --- i18n Logic ---
 
     // Locale codes browsers report that have no dictionary of their own.
@@ -107,58 +110,107 @@ document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
         document.documentElement.lang = lang;
 
-        // Handle App-specific Links (Privacy & Contact)
-        const appLinks = {
-            'packetloss': {
-                privacy: 'https://rouhaku.github.io/PacketLoss-SpeedScan-Privacy-Policy-Pages/',
-                contact: 'https://forms.gle/rtELZUBH3G62QxMu5'
-            },
-            'videncobox': {
-                privacy: 'https://rouhaku.github.io/VidEncoBox-Privacy-Policy-Pages/',
-                contact: 'https://forms.gle/36QmfxV3Cooq11uP8'
-            }
-        };
+    };
 
-        // Update Privacy Links
-        document.querySelectorAll('.privacy-link').forEach(link => {
-            const app = link.getAttribute('data-app');
-            if (appLinks[app]) {
-                link.href = appLinks[app].privacy;
-                link.target = '_blank';
-            }
-        });
+    // Select a storefront that supports the page language. Country codes and
+    // language codes differ (for example no / nb and in / or).
+    // The web language is a preference; Apple controls native Store behavior.
+    const APP_STORE_COUNTRIES = {
+        'ar': 'sa',
+        'bn': 'in',
+        'ca': 'es',
+        'cs': 'cz',
+        'da': 'dk',
+        'de': 'de',
+        'el': 'gr',
+        'en': 'us',
+        'en-AU': 'au',
+        'en-CA': 'ca',
+        'en-GB': 'gb',
+        'es': 'es',
+        'es-MX': 'mx',
+        'fi': 'fi',
+        'fr': 'fr',
+        'fr-CA': 'ca',
+        'gu': 'in',
+        'he': 'il',
+        'hi': 'in',
+        'hr': 'hr',
+        'hu': 'hu',
+        'id': 'id',
+        'it': 'it',
+        'ja': 'jp',
+        'kn': 'in',
+        'ko': 'kr',
+        'ml': 'in',
+        'mr': 'in',
+        'ms': 'my',
+        'nb': 'no',
+        'nl': 'nl',
+        'or': 'in',
+        'pa': 'in',
+        'pl': 'pl',
+        'pt': 'pt',
+        'pt-BR': 'br',
+        'ro': 'ro',
+        'ru': 'ru',
+        'sk': 'sk',
+        'sl': 'si',
+        'sv': 'se',
+        'ta': 'in',
+        'te': 'in',
+        'th': 'th',
+        'tr': 'tr',
+        'uk': 'ua',
+        'ur': 'pk',
+        'vi': 'vn',
+        'zh-Hans': 'cn',
+        'zh-Hant': 'tw'
+    };
+    const APP_STORE_IDS = {
+        videncobox: '6756685145',
+        packetloss: '6749448167'
+    };
+    // PacketLoss fastlane/metadata contains 39 localized product descriptions.
+    // Store chrome can render more languages than the app metadata supports.
+    const PACKETLOSS_STORE_LANGUAGES = new Set([
+        'ar', 'ca', 'cs', 'da', 'de', 'el', 'en', 'en-AU', 'en-CA', 'en-GB',
+        'es', 'es-MX', 'fi', 'fr', 'fr-CA', 'he', 'hi', 'hr', 'hu', 'id',
+        'it', 'ja', 'ko', 'ms', 'nl', 'nb', 'pl', 'pt', 'pt-BR', 'ro',
+        'ru', 'sk', 'sv', 'th', 'tr', 'uk', 'vi', 'zh-Hans', 'zh-Hant'
+    ]);
+    const applyStoreLinks = (lang) => {
+        document.querySelectorAll('[data-app-store]').forEach(link => {
+            const appId = APP_STORE_IDS[link.dataset.appStore];
+            if (!appId) return;
+            const usesEnglish = link.dataset.appStore === 'packetloss' && !PACKETLOSS_STORE_LANGUAGES.has(lang);
+            const storeLang = usesEnglish ? 'en' : lang;
+            const country = APP_STORE_COUNTRIES[storeLang];
+            if (!country) return;
+            const url = new URL(`https://apps.apple.com/${country}/app/id${appId}`);
+            url.searchParams.set('l', storeLang);
+            link.href = url.href;
 
-        // Update Contact Links
-        document.querySelectorAll('.contact-link').forEach(link => {
-            const app = link.getAttribute('data-app');
-            if (appLinks[app]) {
-                link.href = appLinks[app].contact;
-                link.target = '_blank';
+            // Tell visitors when the destination product description is English.
+            const languageNote = link.querySelector('[data-store-language]');
+            if (languageNote) {
+                let englishName = 'English';
+                if (usesEnglish && typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function') {
+                    try {
+                        if (Intl.DisplayNames.supportedLocalesOf([lang]).length) {
+                            englishName = new Intl.DisplayNames([lang], {type: 'language', fallback: 'none'}).of('en') || 'English';
+                        }
+                    }
+                    catch (_) { /* Keep the English autonym on older browsers. */ }
+                }
+                languageNote.textContent = usesEnglish ? ` (${englishName})` : '';
+                languageNote.lang = englishName === 'English' ? 'en' : lang;
+                languageNote.hidden = !usesEnglish;
             }
         });
     };
 
     const currentLang = getLanguage();
     applyTranslations(currentLang);
-
-    // --- Visual Animations ---
-    // The reduced-motion block in the stylesheet already flattens these
-    // transitions — !important beats an inline declaration. Bailing out here
-    // additionally keeps the cards from ever being set to opacity: 0.
-    const observeCards = () => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-        const cards = document.querySelectorAll('.app-card');
-        cards.forEach((card, index) => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
-            card.style.transition = `opacity 0.6s var(--ease-out) ${index * 0.15}s, transform 0.6s var(--ease-out) ${index * 0.15}s`;
-
-            setTimeout(() => {
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
-            }, 100);
-        });
-    };
-    observeCards();
+    applyStoreLinks(currentLang);
 });
