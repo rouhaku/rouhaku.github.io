@@ -110,6 +110,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     };
 
+    const applyReleaseDates = (lang) => {
+        // Match the regions named in the selector; other keys are Intl locales.
+        const locale = {en: 'en-US', pt: 'pt-PT'}[lang] || lang;
+        let formatter;
+        try {
+            if (typeof Intl !== 'undefined' && typeof Intl.DateTimeFormat === 'function'
+                && Intl.DateTimeFormat.supportedLocalesOf([locale]).length) {
+                formatter = new Intl.DateTimeFormat(locale, {
+                    year: 'numeric', month: 'numeric', day: 'numeric', timeZone: 'UTC'
+                });
+            }
+        }
+        catch (_) { /* ISO dates remain readable without locale support. */ }
+
+        document.querySelectorAll('.version-info time[datetime]').forEach(element => {
+            const isoDate = element.getAttribute('datetime');
+            element.textContent = isoDate;
+            element.dir = 'ltr';
+            try {
+                if (formatter) {
+                    // These are calendar dates, not instants in the visitor's zone.
+                    element.textContent = formatter.format(new Date(`${isoDate}T00:00:00Z`));
+                    element.dir = 'auto';
+                }
+            }
+            catch (_) { /* Keep this date's ISO fallback if formatting fails. */ }
+        });
+    };
+
     // Select a storefront that supports the page language. Country codes and
     // language codes differ (for example no / nb and in / or).
     // The web language is a preference; Apple controls native Store behavior.
@@ -267,6 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const applyLanguage = (lang) => {
         applyTranslations(lang);
         applyStoreLinks(lang);
+        applyReleaseDates(lang);
         if (languageSelect) languageSelect.value = lang;
     };
 
@@ -274,6 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Restoration uses saved DOM values, without running the dictionary again.
     const captureState = () => ({
         texts: Array.from(document.querySelectorAll('[data-i18n]'), element => ({element, text: element.textContent})),
+        dates: Array.from(document.querySelectorAll('.version-info time[datetime]'), element => ({element, text: element.textContent, dir: element.dir})),
         title: document.title,
         description: document.querySelector('meta[name="description"]')?.getAttribute('content'),
         lang: document.documentElement.lang,
@@ -289,6 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const restoreState = (state, restoreURL = true) => {
         state.texts.forEach(({element, text}) => { element.textContent = text; });
+        state.dates.forEach(({element, text, dir}) => { element.textContent = text; element.dir = dir; });
         document.title = state.title;
         const descriptionMeta = document.querySelector('meta[name="description"]');
         if (descriptionMeta && state.description !== undefined) descriptionMeta.setAttribute('content', state.description);
