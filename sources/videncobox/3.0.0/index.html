@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline';">
+    <title>VidEncoBox 3.0.0 | FFmpeg 9.1 and LAME Sources</title>
+    <meta name="description" content="Corresponding FFmpeg 9.1 and LAME 3.100 sources, build settings, licenses, and relinking materials for VidEncoBox 3.0.0.">
+    <link rel="stylesheet" href="../../../css/tokens.css">
+    <link rel="stylesheet" href="../../../css/style.css">
+    <style>
+        .source-page { color: #1e293b; background: #f5f7fa; }
+        .source-page .source-container {
+            max-inline-size: 56rem;
+            margin-inline: auto;
+            padding: clamp(1rem, 4vw, 2.5rem);
+        }
+        .source-page .source-header { text-align: start; margin-block: 1.25rem; }
+        .source-page .source-header p { color: #394861; }
+        .source-page h1 { font-size: clamp(1.9rem, 6vw, 2.75rem); }
+        .source-page h2 { font-size: clamp(1.2rem, 4.5vw, 1.55rem); line-height: 1.35; }
+        .source-page h3 { font-size: 1.08rem; line-height: 1.4; }
+        .source-page :is(h1, h2, h3, p, a, th, td, code) { overflow-wrap: anywhere; }
+        .source-page a { color: #16468b; text-decoration: underline; text-underline-offset: 0.16em; }
+        .source-page a:hover, .source-page a:visited { color: #302b78; }
+        .source-page a:focus-visible { outline: 3px solid #16468b; outline-offset: 3px; }
+        .source-page .source-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
+            list-style: none;
+            margin-block: 0.6rem;
+        }
+        .source-page .source-links a, .source-page .download-btn {
+            display: inline-flex;
+            align-items: center;
+            min-block-size: 44px;
+            max-inline-size: 100%;
+        }
+        .source-page .content-card, .source-page .disclaimer-box {
+            background: #fff;
+            border: 1px solid #aebbd0;
+            border-radius: 0.75rem;
+            padding: clamp(0.9rem, 3vw, 1.65rem);
+            margin-block: 1rem;
+        }
+        .source-page .content-card > * + *, .source-page .disclaimer-box > * + * { margin-block-start: 0.7rem; }
+        .source-page .meta-table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; }
+        .source-page .meta-table th, .source-page .meta-table td {
+            padding: 0.55rem 0.4rem;
+            text-align: start;
+            vertical-align: top;
+            border-block-end: 1px solid #c7d1e0;
+        }
+        .source-page .meta-table th { inline-size: 36%; color: #394861; }
+        .source-page .code-box { color: #1e293b; background: #edf2f9; padding: 0.25rem 0.4rem; }
+        .source-page .download-btn { padding: 0.4rem 0.65rem; border: 1px solid #16468b; border-radius: 0.45rem; }
+    </style>
+</head>
+<body class="source-page">
+    <div class="source-container">
+        <header class="source-header">
+            <a href="../../../#videncobox">Way Works</a>
+            <h1>VidEncoBox 3.0.0</h1>
+            <p>FFmpeg 9.1 and LAME 3.100 source materials for build <bdi>202612201138</bdi>.</p>
+            <nav aria-label="Other VidEncoBox version">
+                <ul class="source-links"><li><a href="../2.1.1/">VidEncoBox 2.1.1 source materials</a></li></ul>
+            </nav>
+        </header>
+        <main>
+            <section class="content-card" aria-labelledby="sources-title">
+                <h2 id="sources-title">Sources, build settings, and licenses</h2>
+                <p>The archive contains the corresponding FFmpeg and LAME sources, arm64 device and simulator build settings, LAME libraries and headers, license texts, and instructions for rebuilding and relinking the libraries.</p>
+                <ul class="source-links">
+                    <li><a class="download-btn" href="videncobox-3.0.0-ffmpeg-lame-sources.tar.gz" download>Download source archive (.tar.gz)</a></li>
+                    <li><a href="FFmpeg_License_Notice.txt">License notice (English / 日本語)</a></li>
+                </ul>
+                <p>Archive SHA-256</p>
+                <div class="code-box"><code>e5daa73106a79fae9af922404df7c3fd9c72e1f9e44b2a6c6680b496d36dce1f</code></div>
+                <p>FFmpeg is licensed under GNU LGPL 2.1 or later and LAME under GNU LGPL 2.0 or later. The full license texts are in <code>licenses/FFmpeg_LGPL-2.1.txt</code> and <code>licenses/LAME_LGPL-2.0.txt</code> inside the archive.</p>
+                <h3>Build and use modified libraries</h3>
+                <p>Extract the archive and follow <code>README-LGPL.md</code>. On macOS with Xcode, the included <code>build-libraries.sh</code> builds arm64 libraries locally from the FFmpeg and LAME source directories you supply, including directories you have modified.</p>
+                <p>To use the resulting libraries in an iOS app, link them in an Xcode project you are authorized to build, and use that project’s usual signing and provisioning for device builds. The App Store app is distributed as a separate signed build.</p>
+                <h3>Verify the download and the framework inputs</h3>
+                <p>The <a href="source-map.json">source map</a> records the archive size, SHA-256 and member hashes. Its <code>frameworkSHA256</code> values identify the six unsigned iPhoneOS arm64 framework binaries used as build inputs. These are pre-signing hashes. The signed binaries in the App Store IPA can have different file hashes. See the <a href="source-map.schema.json">source-map schema</a>.</p>
+                <p>For questions or help obtaining these materials, use the <a href="https://forms.gle/36QmfxV3Cooq11uP8">VidEncoBox contact form</a>.</p>
+                <div lang="ja">
+                    <h3>日本語でのご案内</h3>
+                    <p>VidEncoBox 3.0.0（ビルド 202612201138）が使用する FFmpeg 9.1 と LAME 3.100 の資料です。適用ライセンスは FFmpeg が GNU LGPL 2.1 以降、LAME が GNU LGPL 2.0 以降です。ライセンス全文とローカルビルド手順はアーカイブに含まれています。</p>
+                    <p>改変したライブラリは、ビルド権限のある Xcode プロジェクトに組み込み、そのプロジェクトの通常の署名とプロビジョニングで検証してください。App Store 版は別途署名された配布物です。資料の入手や内容については <a href="https://forms.gle/36QmfxV3Cooq11uP8">お問い合わせフォーム</a>をご利用ください。</p>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

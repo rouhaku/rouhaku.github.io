@@ -1,0 +1,33 @@
+{
+  "archive": "videncobox-3.0.0-ffmpeg-lame-sources.tar.gz",
+  "archiveBytes": 14446258,
+  "archiveMembers": {
+    "README-LGPL.md": "c929faa42eae126163f8f19791e86ec9d8989f8c66f339a7b1240842accbaf70",
+    "SHA256SUMS": "61d2a1636ce9c7059ec0d41379b17fba16724f4235601aaae71745c3ec99f180",
+    "build-libraries.sh": "4c96fbbe5d72de98ac06e228380dcdecc35e9628ebfb9363651d02ed21815aeb",
+    "config/ffmpeg-release-settings.txt": "353ae340d72f2ec9fc08a23fc6cd0128642956701ff3ecc597634cd8f9f16e74",
+    "config/ffmpeg_expected_config.txt": "9dfbe024035d15dc85a9a923224e20380fbed8372a8d9ef36802f5437edd6667",
+    "licenses/FFmpeg_LGPL-2.1.txt": "246041b6ecf9bc32d718a62c57877c78b5eb397b6467e74ed7ae2626ab189c30",
+    "licenses/LAME_LGPL-2.0.txt": "bfe4a52dc4645385f356a8e83cc54216a293e3b6f1cb4f79f5fc0277abf937fd",
+    "relink-materials/lame_ios_arm64/include/lame/lame.h": "b30e4d3f5bb247bad2781758d90604f29cc44dd5bd79fee130aaef7c7d25bcf0",
+    "relink-materials/lame_ios_arm64/lib/libmp3lame.a": "16757f5109afb0078c6bbe247b39b3d07bdebf7159dc8cc83edb46dba0a85905",
+    "relink-materials/lame_sim_arm64/include/lame/lame.h": "b30e4d3f5bb247bad2781758d90604f29cc44dd5bd79fee130aaef7c7d25bcf0",
+    "relink-materials/lame_sim_arm64/lib/libmp3lame.a": "5f73184161e2f7ba24ebe978c683576ed7f1a5a251b698944fc5fdb74de850e0",
+    "sources/ffmpeg-9.1.tar.xz": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
+    "sources/ffmpeg-9.1.tar.xz.asc": "8c0bf6017492434e11766c6cc841b30e4a6b31e896eaf813de0acd05757fd50e",
+    "sources/ffmpeg-devel.gpg": "fd543a75d3bba61b759ca25b135e6f91b34aa37ae6987316e5c636bf3c78ae8d",
+    "sources/lame-3.100.tar.gz": "ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e"
+  },
+  "archiveSHA256": "e5daa73106a79fae9af922404df7c3fd9c72e1f9e44b2a6c6680b496d36dce1f",
+  "build": "202612201138",
+  "frameworkSHA256": {
+    "avcodec": "a3b315db00ad4084b55fb98f964e8dff93cc1c75421c24ee37b97ab55642894d",
+    "avfilter": "acaa268a07b3bc5ba16ed2ff054d00ecc540ae760cd6e9ab840ff6021cc8a8bc",
+    "avformat": "5af32e97159d56567b3e62a89534e31462cf766a12cdfa9076faf3b5219dcc87",
+    "avutil": "1bc43f6d10b3f19cd86ea628a2a65a68c03f1b765a71c41cd720c52c06730702",
+    "swresample": "fc991d37132b9c308c3539553020ecb88beab5861774f8bdf1f0facf2e2d9524",
+    "swscale": "d6f47fca8d2b99c19eaac81096e6552e089de0ae20f2c0245d0bc99f75fea798"
+  },
+  "platform": "iphoneos-arm64",
+  "version": "3.0.0"
+}

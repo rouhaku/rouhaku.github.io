@@ -1,0 +1,26 @@
+FFmpeg / LAME License Notice — VidEncoBox 3.0.0 (build 202612201138)
+
+FFmpeg 9.1 is licensed under GNU LGPL 2.1 or later. LAME 3.100 is licensed under GNU LGPL 2.0 or later. The license texts are in licenses/FFmpeg_LGPL-2.1.txt and licenses/LAME_LGPL-2.0.txt inside the downloadable archive.
+
+The six FFmpeg iPhoneOS and iPhoneSimulator arm64 libraries were built with SDK 27.2 and a minimum OS version of 18.0. The accompanying arm64 libmp3lame.a files were built with SDK 26.2 and a minimum OS version of 17.0 for the respective platforms and were reused for this release. The official LAME source supplies the same build-relevant C files, headers, configure script and Makefiles as the source export used for those archives. These are historical library build settings. Local builds use the SDK selected by Xcode and can produce different file hashes.
+
+README-LGPL.md shows how to build locally from the FFmpeg and LAME sources you supply, including modified sources. Link the results into a compatible Xcode app project you are authorized to build and sign. Device builds use the project's usual signing and provisioning. The App Store IPA is a separately signed distribution. The source-map.json frameworkSHA256 entries describe the six iPhoneOS arm64 inputs before app signing. Code signing can change the file hashes of the binaries in the IPA.
+
+日本語
+
+VidEncoBox 3.0.0（ビルド 202612201138）は FFmpeg 9.1 と LAME 3.100 を使用します。FFmpeg の適用ライセンスは GNU LGPL 2.1 以降、LAME は GNU LGPL 2.0 以降です。全文は配布アーカイブ内の licenses/FFmpeg_LGPL-2.1.txt および licenses/LAME_LGPL-2.0.txt にあります。
+
+FFmpeg の iPhoneOS・iPhoneSimulator 向け arm64 ビルドには SDK 27.2、最小OS 18.0 を使用しました。同梱する各プラットフォーム向け arm64 の libmp3lame.a は SDK 26.2、最小OS 17.0 でビルドしたものを再利用しています。同梱の公式 LAME ソースは、これらの静的ライブラリのビルドに使ったソースと C ファイル、ヘッダー、configure、Makefile が一致しています。ローカルビルドでの生成物は、選択した SDK などにより異なる SHA-256 になる場合があります。
+
+アーカイブ内の README-LGPL.md に、利用者が指定したソースからライブラリをローカルでビルドする手順があります。改変したライブラリは、ビルドと署名の権限がある互換 Xcode プロジェクトに組み込んでください。実機向けには、そのプロジェクトの通常の署名とプロビジョニングを使用します。App Store の IPA は別途署名された配布物です。source-map.json の frameworkSHA256 は署名前の iPhoneOS arm64 向け入力6本の値であり、署名済み IPA 内のファイルの SHA-256 は異なる場合があります。
+
+Sources and verification / ソースと照合情報
+FFmpeg 9.1: https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz
+FFmpeg source SHA-256: 1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433
+FFmpeg signature key fingerprint: FCF986EA15E6E293A5644F10B4322F04D67658D8
+The FFmpeg source is unmodified. / FFmpeg の公式ソースに変更はありません。
+LAME 3.100 source in the archive / 同梱ソース: sources/lame-3.100.tar.gz
+LAME source SHA-256: ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e
+The LAME source is the unmodified upstream archive. / LAME は未改変の公式ソースアーカイブを同梱しています。
+Source page / 対応ソース掲載先: https://rouhaku.github.io/sources/videncobox/3.0.0/
+Questions or requests for these materials / 資料の入手・内容のお問い合わせ: https://forms.gle/36QmfxV3Cooq11uP8

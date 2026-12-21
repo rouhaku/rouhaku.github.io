@@ -1,0 +1,1510 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VidEncoBoxSourceManifest",
+  "type": "object",
+  "required": [
+    "$schema",
+    "schema_version",
+    "app_name",
+    "app_version",
+    "release_date",
+    "components",
+    "build_receipts",
+    "binaries",
+    "package_members"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "enum": [
+        "SOURCE_MANIFEST.schema.json"
+      ]
+    },
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0"
+      ]
+    },
+    "app_name": {
+      "type": "string",
+      "enum": [
+        "VidEncoBox"
+      ]
+    },
+    "app_version": {
+      "type": "string",
+      "enum": [
+        "2.1.1"
+      ]
+    },
+    "release_date": {
+      "type": "string",
+      "minLength": 1
+    },
+    "components": {
+      "type": "object",
+      "required": [
+        "ffmpeg",
+        "lame"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ffmpeg": {
+          "type": "object",
+          "required": [
+            "name",
+            "upstream_base_branch",
+            "upstream_base_tag",
+            "commit",
+            "tree",
+            "license",
+            "license_file",
+            "source_archive",
+            "source_archive_sha256",
+            "source_archive_size_bytes",
+            "libraries"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "FFmpeg"
+              ]
+            },
+            "upstream_base_branch": {
+              "type": "string",
+              "minLength": 1
+            },
+            "upstream_base_tag": {
+              "type": "string",
+              "minLength": 1
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "tree": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1
+            },
+            "license_file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_archive": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_archive_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source_archive_size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "libraries": {
+              "type": "object",
+              "required": [
+                "libavutil",
+                "libavcodec",
+                "libavformat",
+                "libavfilter",
+                "libswscale",
+                "libswresample"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "libavutil": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "libavcodec": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "libavformat": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "libavfilter": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "libswscale": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "libswresample": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "lame": {
+          "type": "object",
+          "required": [
+            "name",
+            "version",
+            "source_import_commit",
+            "build_state_commit",
+            "tree",
+            "license",
+            "license_file",
+            "source_archive",
+            "source_archive_sha256",
+            "source_archive_size_bytes",
+            "clean_source_file_count",
+            "build_state_excluded_artifact_count",
+            "libraries",
+            "relink_materials"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "enum": [
+                "LAME"
+              ]
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_import_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "build_state_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "tree": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "license": {
+              "type": "string",
+              "minLength": 1
+            },
+            "license_file": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_archive": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_archive_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "source_archive_size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "clean_source_file_count": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "build_state_excluded_artifact_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "libraries": {
+              "type": "object",
+              "required": [
+                "libmp3lame"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "libmp3lame": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "relink_materials": {
+              "type": "object",
+              "required": [
+                "device_arm64",
+                "simulator_arm64"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "device_arm64": {
+                  "type": "object",
+                  "required": [
+                    "lib",
+                    "lib_sha256",
+                    "header",
+                    "header_sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "lib": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "lib_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "header": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "header_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "simulator_arm64": {
+                  "type": "object",
+                  "required": [
+                    "lib",
+                    "lib_sha256",
+                    "header",
+                    "header_sha256"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "lib": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "lib_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "header": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "header_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "build_receipts": {
+      "type": "object",
+      "required": [
+        "build_script",
+        "build_log",
+        "lame_build_script",
+        "expected_config"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "build_script": {
+          "type": "object",
+          "required": [
+            "relative_path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "relative_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "build_log": {
+          "type": "object",
+          "required": [
+            "original_filename",
+            "original_sha256",
+            "sanitized_relative_path",
+            "sanitized_sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "original_filename": {
+              "type": "string",
+              "minLength": 1
+            },
+            "original_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "sanitized_relative_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sanitized_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "lame_build_script": {
+          "type": "object",
+          "required": [
+            "relative_path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "relative_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "expected_config": {
+          "type": "object",
+          "required": [
+            "relative_path",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "relative_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "binaries": {
+      "type": "object",
+      "required": [
+        "avcodec:ios-arm64",
+        "avcodec:ios-arm64-simulator",
+        "avformat:ios-arm64",
+        "avformat:ios-arm64-simulator",
+        "avutil:ios-arm64",
+        "avutil:ios-arm64-simulator",
+        "avfilter:ios-arm64",
+        "avfilter:ios-arm64-simulator",
+        "swscale:ios-arm64",
+        "swscale:ios-arm64-simulator",
+        "swresample:ios-arm64",
+        "swresample:ios-arm64-simulator"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "avcodec:ios-arm64": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "avcodec:ios-arm64-simulator": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "avformat:ios-arm64": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "avformat:ios-arm64-simulator": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "avutil:ios-arm64": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "avutil:ios-arm64-simulator": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "avfilter:ios-arm64": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "avfilter:ios-arm64-simulator": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "swscale:ios-arm64": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "swscale:ios-arm64-simulator": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "swresample:ios-arm64": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "swresample:ios-arm64-simulator": {
+          "type": "object",
+          "required": [
+            "library",
+            "slice",
+            "logical_path",
+            "size_bytes",
+            "sha256",
+            "install_name",
+            "platform_id",
+            "platform_name",
+            "minos",
+            "sdk"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "library": {
+              "type": "string",
+              "minLength": 1
+            },
+            "slice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "install_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "platform_id": {
+              "type": "integer"
+            },
+            "platform_name": {
+              "type": "string",
+              "enum": [
+                "iPhoneOS",
+                "iPhoneSimulator"
+              ]
+            },
+            "minos": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sdk": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "package_members": {
+      "type": "object",
+      "required": [
+        "README-LGPL.md",
+        "SOURCE_MANIFEST.schema.json",
+        "build-libraries.sh",
+        "build-receipts/BUILD_RECEIPT.json",
+        "build-receipts/BUILD_RECEIPT.schema.json",
+        "build-receipts/build_ffmpeg.command",
+        "build-receipts/build_ffmpeg_minimal_securetransport_safe.sanitized.txt",
+        "build-receipts/build_lame.command",
+        "config/ffmpeg_expected_config.txt",
+        "diffs/ffmpeg-9b6c8969-head-commit.patch",
+        "diffs/lame-68085-to-443ae-changes.txt",
+        "licenses/FFmpeg_LGPL-2.1.txt",
+        "licenses/LAME_LGPL-2.0.txt",
+        "relink-materials/lame_ios_arm64/include/lame/lame.h",
+        "relink-materials/lame_ios_arm64/lib/libmp3lame.a",
+        "relink-materials/lame_sim_arm64/include/lame/lame.h",
+        "relink-materials/lame_sim_arm64/lib/libmp3lame.a",
+        "sources/ffmpeg-src-9b6c8969.tar.gz",
+        "sources/lame-3.100-src-443ae3a.tar.gz"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "README-LGPL.md": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "SOURCE_MANIFEST.schema.json": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "build-receipts/BUILD_RECEIPT.json": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "build-receipts/BUILD_RECEIPT.schema.json": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "build-receipts/build_ffmpeg.command": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "build-receipts/build_ffmpeg_minimal_securetransport_safe.sanitized.txt": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "build-receipts/build_lame.command": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "config/ffmpeg_expected_config.txt": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "diffs/ffmpeg-9b6c8969-head-commit.patch": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "diffs/lame-68085-to-443ae-changes.txt": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "licenses/FFmpeg_LGPL-2.1.txt": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "licenses/LAME_LGPL-2.0.txt": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "relink-materials/lame_ios_arm64/include/lame/lame.h": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "relink-materials/lame_ios_arm64/lib/libmp3lame.a": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "relink-materials/lame_sim_arm64/include/lame/lame.h": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "relink-materials/lame_sim_arm64/lib/libmp3lame.a": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "sources/ffmpeg-src-9b6c8969.tar.gz": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "sources/lame-3.100-src-443ae3a.tar.gz": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "build-libraries.sh": {
+          "type": "object",
+          "required": [
+            "size_bytes",
+            "sha256"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size_bytes": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

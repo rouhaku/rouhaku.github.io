@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "archive": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "archiveBytes": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "archiveMembers": {
+      "additionalProperties": false,
+      "properties": {
+        "README-LGPL.md": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "SHA256SUMS": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "build-libraries.sh": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "config/ffmpeg-release-settings.txt": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "config/ffmpeg_expected_config.txt": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "licenses/FFmpeg_LGPL-2.1.txt": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "licenses/LAME_LGPL-2.0.txt": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "relink-materials/lame_ios_arm64/include/lame/lame.h": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "relink-materials/lame_ios_arm64/lib/libmp3lame.a": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "relink-materials/lame_sim_arm64/include/lame/lame.h": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "relink-materials/lame_sim_arm64/lib/libmp3lame.a": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "sources/ffmpeg-9.1.tar.xz": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "sources/ffmpeg-9.1.tar.xz.asc": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "sources/ffmpeg-devel.gpg": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "sources/lame-3.100.tar.gz": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "README-LGPL.md",
+        "SHA256SUMS",
+        "build-libraries.sh",
+        "config/ffmpeg-release-settings.txt",
+        "config/ffmpeg_expected_config.txt",
+        "licenses/FFmpeg_LGPL-2.1.txt",
+        "licenses/LAME_LGPL-2.0.txt",
+        "relink-materials/lame_ios_arm64/include/lame/lame.h",
+        "relink-materials/lame_ios_arm64/lib/libmp3lame.a",
+        "relink-materials/lame_sim_arm64/include/lame/lame.h",
+        "relink-materials/lame_sim_arm64/lib/libmp3lame.a",
+        "sources/ffmpeg-9.1.tar.xz",
+        "sources/ffmpeg-9.1.tar.xz.asc",
+        "sources/ffmpeg-devel.gpg",
+        "sources/lame-3.100.tar.gz"
+      ],
+      "type": "object"
+    },
+    "archiveSHA256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "type": "string"
+    },
+    "build": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "frameworkSHA256": {
+      "additionalProperties": false,
+      "description": "SHA-256 of the six unsigned iPhoneOS arm64 framework binaries used as build inputs. Code signing can change the file hashes of binaries in the App Store IPA.",
+      "properties": {
+        "avcodec": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "avfilter": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "avformat": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "avutil": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "swresample": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        "swscale": {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "avcodec",
+        "avfilter",
+        "avformat",
+        "avutil",
+        "swresample",
+        "swscale"
+      ],
+      "type": "object"
+    },
+    "platform": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "version": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "version",
+    "build",
+    "platform",
+    "archive",
+    "archiveBytes",
+    "archiveSHA256",
+    "archiveMembers",
+    "frameworkSHA256"
+  ],
+  "type": "object"
+}
