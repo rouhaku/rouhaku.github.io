@@ -1,4 +1,4 @@
-FFmpeg / LAME License Notice — VidEncoBox 3.0.0 (build 202612201138)
+FFmpeg / LAME License Notice — VidEncoBox 3.0.0 (builds 202612211840 and 202612201138)
 
 FFmpeg 9.1 is licensed under GNU LGPL 2.1 or later. LAME 3.100 is licensed under GNU LGPL 2.0 or later. The license texts are in licenses/FFmpeg_LGPL-2.1.txt and licenses/LAME_LGPL-2.0.txt inside the downloadable archive.
 
@@ -8,7 +8,7 @@ README-LGPL.md shows how to build locally from the FFmpeg and LAME sources you s
 
 日本語
 
-VidEncoBox 3.0.0（ビルド 202612201138）は FFmpeg 9.1 と LAME 3.100 を使用します。FFmpeg の適用ライセンスは GNU LGPL 2.1 以降、LAME は GNU LGPL 2.0 以降です。全文は配布アーカイブ内の licenses/FFmpeg_LGPL-2.1.txt および licenses/LAME_LGPL-2.0.txt にあります。
+VidEncoBox 3.0.0（ビルド 202612211840、202612201138）は FFmpeg 9.1 と LAME 3.100 を使用します。FFmpeg の適用ライセンスは GNU LGPL 2.1 以降、LAME は GNU LGPL 2.0 以降です。全文は配布アーカイブ内の licenses/FFmpeg_LGPL-2.1.txt および licenses/LAME_LGPL-2.0.txt にあります。
 
 FFmpeg の iPhoneOS・iPhoneSimulator 向け arm64 ビルドには SDK 27.2、最小OS 18.0 を使用しました。同梱する各プラットフォーム向け arm64 の libmp3lame.a は SDK 26.2、最小OS 17.0 でビルドしたものを再利用しています。同梱の公式 LAME ソースは、これらの静的ライブラリのビルドに使ったソースと C ファイル、ヘッダー、configure、Makefile が一致しています。ローカルビルドでの生成物は、選択した SDK などにより異なる SHA-256 になる場合があります。
 

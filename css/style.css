@@ -1,488 +1,285 @@
-/* Hallmark · macrostructure: consistent app cards (shared product layout)
- * genre: modern-minimal · theme: Cobalt adapted · tone: bright, clear, practical
- * nav: N9 Edge-aligned minimal · footer: Ft2 Inline-rule single line
- * enrichment: existing app icons only · motion: none
- * pre-emit critique: P4 H4 E4 S3 R4 V4
- * The original stylesheet follows, then the authorized single-page redesign.
- */
-:root {
-  --bg-color: #0a0a0c;
-  --card-bg: rgba(255, 255, 255, 0.03);
-  --card-border: rgba(255, 255, 255, 0.1);
-  /* Half the card border — separates the links from the body without drawing a
-     second hard edge inside an already-bordered card. */
-  --card-divider: rgba(255, 255, 255, 0.05);
-  --text-primary: #ffffff;
-  --text-secondary: #a0a0ab;
-  /* #555 was 2.65:1 on --bg-color — below the 4.5:1 WCAG AA floor for body
-     text. This is the dimmest tone that still clears it (4.86:1).
-     Both figures are against --bg-color alone. Composited, the footer sits
-     directly over the body::after bloom and measures 4.60:1 — still AA, but
-     only 0.10 of headroom left, not 0.36. (Worst light pixel behind the
-     .copyright box, glyphs set to transparent, 1440x900, ?lang=en.
-     body::before, top right, is nowhere near the footer.)
-     So: do not darken this token further, and do not add or deepen a bloom
-     near the footer, without re-measuring. Phone widths are unmeasured — the
-     footer fell below the fold in that capture. */
-  --text-tertiary: #7d7d88;
-  --status-active: #10b981;
-  --status-pending: #f59e0b;
-  --glass-blur: 12px;
-  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  /* Named easings. The card used to carry a bouncy overshoot curve, which
-     reads as decoration on something that is not a control. */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 0.15s;
-  --dur-base: 0.25s;
-}
-
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
-}
-
-html,
-body {
-  /* clip, not hidden: hidden turns the root into a scroll container, which
-     breaks scroll anchoring and position: sticky. */
-  overflow-x: clip;
+  padding: 0;
+  margin: 0;
 }
 
 body {
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
-  background-color: var(--bg-color);
-  color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
-/* Background Decoration */
-body::before {
-  content: '';
-  position: fixed;
-  top: -10%;
-  right: -10%;
-  width: 50%;
-  height: 50%;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
-  z-index: -1;
-  filter: blur(80px);
+[hidden] { display: none !important; }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: #87949a;
 }
 
-body::after {
-  content: '';
-  position: fixed;
-  bottom: -10%;
-  left: -10%;
-  width: 50%;
-  height: 50%;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
-  z-index: -1;
-  filter: blur(80px);
+a:hover {
+  color: var(--teal);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  block-size: 1px;
+  inline-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .container {
-  max-width: 1000px;
+  inline-size: min(72rem, 100% - 2 * var(--gutter));
   margin-inline: auto;
-  /* Ramping the inline padding instead of stepping it at 640px: the step made
-     the grid track shrink from 592px to 577px as the viewport grew past it. */
-  padding-block: clamp(2rem, 6vw, 4rem);
-  padding-inline: clamp(1.5rem, 4vw, 2rem);
 }
 
-header {
-  text-align: center;
-  margin-bottom: 5rem;
+.site-header, .identity, .language-switcher, .identity h1,
+.app-heading, .version-info, .status, .actions, .card-links,
+.source-links, .footer {
+  display: flex;
+  align-items: center;
 }
 
-/* Solid ink on a display face rather than a gradient fill. A
-   background-clip: text gradient is the fastest way to read as generated, and
-   the accent belongs in the canvas blooms, not on the headline. */
-h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 6vw, 3rem);
-  font-weight: 700;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  color: var(--text-primary);
-  margin-bottom: 1rem;
-  letter-spacing: -0.03em;
+.site-header {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: clamp(1.5rem, 3.6vw, 3rem);
 }
 
-.subtitle {
-  color: var(--text-secondary);
-  font-size: 1.2rem;
+.identity {
+  flex: 1 1 25rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
 }
 
-/* App Grid */
+.identity h1 {
+  gap: 0.55rem;
+  font-size: 1.875rem;
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1.3;
+}
+
+.subtitle, .app-tagline {
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+.subtitle { flex: 1 1 18rem; }
+
+.language-switcher {
+  gap: 0.8rem;
+  max-inline-size: 100%;
+  color: var(--body);
+}
+
+.language-switcher label { display: flex; }
+
+select {
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 0.5rem;
+  background: var(--paper);
+  border: 1px solid #8c999e;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Shared rows line up the two Store links even when translations wrap. */
 .app-grid {
   display: grid;
-  /* One column by default. auto-fit with a 320px floor could not let a track
-     shrink below 320px, so on a narrow phone the card ran past the viewport —
-     24px at 320px wide — and overflow-x on body only hid the evidence. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2.5rem;
-  margin-bottom: 6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space);
 }
 
-/* Two columns only once each track can hold the app name on one line. At the
-   old 768px breakpoint a track was 332px — narrower than the same card on a
-   390px phone — so tablets got the tightest layout on the site. */
-@media (min-width: 56rem) {
-  .app-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    /* Side by side, the cards share their three rows so a one-line tagline and
-       a two-line one still start their status panel at the same height. Each
-       card sizing its own rows is what made the panels disagree: the taller
-       tagline pushed one panel's top edge ~55px off its neighbour's. A
-       min-height on the tagline was the earlier attempt and could not survive a
-       three-line locale — the shared row takes whatever the longest one needs.
-       Only two cards fit a row here; a third would open rows 4-6 and would need
-       its own track definition. */
-    grid-template-rows: auto auto 1fr;
-  }
+.app-card {
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  scroll-margin-block-start: 1rem;
+}
+
+@supports (grid-template-rows: subgrid) {
   .app-card {
-    grid-row: span 3;
+    display: grid;
+    grid-row: span 5;
     grid-template-rows: subgrid;
   }
 }
 
-.app-card {
-  background: var(--card-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--card-border);
-  border-radius: 24px;
-  padding: clamp(1.25rem, 6%, 2rem);
-  transition: transform var(--dur-base) var(--ease-out),
-              background-color var(--dur-base) var(--ease-out);
-  position: relative;
-  overflow: hidden;
-  /* The card, not the viewport, decides how the header lays out — its width is
-     not monotonic in viewport width, so a media query cannot express it. */
-  container: app-card / inline-size;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
-  column-gap: 1rem;
+.cover {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 0.625rem;
 }
 
-/* Only where a pointer can actually hover — on touch this fires on tap and
-   sticks. The card is not a link, so the lift is kept small enough to read as
-   surface response rather than an invitation to click. */
-@media (hover: hover) and (pointer: fine) {
-  .app-card:hover {
-    transform: translateY(-4px);
-    background-color: rgba(255, 255, 255, 0.05);
-  }
+.app-heading {
+  gap: 1.1rem;
+  margin-block-start: 1.6rem;
 }
 
-/* Icon beside the name rather than above it. hallmark names the stacked
-   version — icon tile, heading under it, two lines of copy — as the universal
-   template, and prescribes pulling the icon inline with the heading. It also
-   stops the name from wrapping under its own icon on narrow cards. */
 .app-icon {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: center;
-  width: 56px;
-  height: 56px;
-  /* Ratio, not a fixed radius: 18px was tuned for an 80px icon (0.225, matching
-     Apple's continuous-corner ratio) and reads far too round at 56px. */
-  border-radius: 22.4%;
-  object-fit: cover;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  display: block;
+  border-radius: 22%;
 }
 
-.app-name {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  /* Scales with the card, not the viewport. "PacketLoss & SpeedScan" needs
-     ~292px at 24px, which no phone-width card can give it. cqi resolves
-     against the card's content box, so the coefficient is set to reach the
-     1.5rem ceiling by the time a card is wide enough to hold the name. */
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 6cqi, 1.5rem);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  min-width: 0;
-  overflow-wrap: anywhere;
+.app-heading h2 {
+  font-size: clamp(1.55rem, 2.25vw, 2rem);
+  line-height: 1.17;
+  letter-spacing: -0.04em;
   text-wrap: balance;
 }
 
+[dir="rtl"] .app-heading h2, [dir="rtl"] .materials [lang="en"] { text-align: right; }
+
 .app-tagline {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  margin-top: 1rem;
-}
-
-/* Once the card is wide enough, the icon spans both header rows and the
-   tagline moves up beside it. */
-@container app-card (min-width: 21rem) {
-  .app-icon { grid-row: 1 / span 2; align-self: start; }
-  .app-name { align-self: end; }
-  .app-tagline { grid-column: 2; grid-row: 2; margin-top: 0.25rem; }
-}
-
-/* 24rem, not 26rem: a two-column card tops out around 392px of content once
-   .container hits its 1000px ceiling, so a higher threshold would put the
-   original 80px icon permanently out of reach. */
-@container app-card (min-width: 21.5rem) { .app-icon { width: 72px; height: 72px; } }
-@container app-card (min-width: 24rem) { .app-icon { width: 80px; height: 80px; } }
-
-/* Filled to the row so the two cards line up on their status blocks, top edge
-   as well as bottom. min-height on the tagline used to do this, but 3em
-   resolved to 45.6px against a 48.6px two-line tagline — 3px short of the job —
-   and could never hold across locales whose taglines run to three lines.
-   Pinning to the bottom fixed the lower edge but not the upper one: the panel
-   stayed as tall as its own contents, so a card with a one-line tagline and a
-   two-line status began its panel ~55px below its neighbour. Stretching pins
-   both edges without a measurement to go stale, and .status-text absorbs the
-   slack so the version line and links stay where they were. */
-.status-section {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  background: var(--card-bg);
-  border-radius: 16px;
-  padding: 1.2rem;
-  margin-top: 1.5rem;
-}
-
-/* Wraps rather than pushing the badge past the card edge. German, Catalan,
-   Portuguese and Dutch all have a "Development status" long enough to do that
-   on a 320px card. */
-.status-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.4rem 0.75rem;
-  margin-bottom: 0.8rem;
-}
-
-.status-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
-  color: var(--text-secondary);
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.status-badge {
-  padding: 0.25rem 0.75rem;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.status-badge.active {
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--status-active);
-  border: 1px solid rgba(16, 185, 129, 0.2);
-}
-
-.status-badge.pending {
-  background: rgba(245, 158, 11, 0.1);
-  color: var(--status-pending);
-  border: 1px solid rgba(245, 158, 11, 0.2);
-}
-
-.status-text {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  /* Takes the slack when the panel is taller than its contents, so the shorter
-     card grows here rather than pushing its version line and links up. */
-  flex: 1;
-  /* German compounds like "Leistungsverbesserungen" are wider than a 300px
-     card, which is just outside the 320px floor but inside real hardware
-     (a folding phone's cover screen). */
-  min-width: 0;
-  overflow-wrap: anywhere;
+  line-height: 1.5;
+  margin-block-start: 0.375rem;
 }
 
 .version-info {
-  margin-top: 0.5rem;
-  font-size: 0.85rem;
-  color: var(--text-primary);
-  display: flex;
+  gap: 0.25rem 1rem;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.5rem;
+  margin-block: 1.375rem 0.6rem;
+  color: var(--secondary);
+  font-size: var(--small);
+  font-variant-numeric: tabular-nums;
 }
 
-.card-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 0.5rem 1.5rem;
-  margin-top: 1.2rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--card-divider);
+.release-version {
+  font-weight: 650;
+  color: var(--ink);
 }
 
-.card-link {
-  font-size: 0.85rem;
-  /* 500 was never loaded, so it rendered at 400 regardless. */
+.status {
+  gap: 0.45rem;
   font-weight: 600;
-  color: var(--text-secondary);
+}
+
+.status::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.active { color: var(--teal); }
+.pending { color: var(--ochre); }
+
+.status-text {
+  color: var(--body);
+  text-wrap: pretty;
+  line-height: 1.8;
+}
+
+.actions, .card-links, .source-links, .footer {
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+
+.actions {
+  align-self: start;
+  margin-block-start: 1.5rem;
+  gap: 0.5rem 1.5rem;
+}
+
+.store-link {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 1.1rem;
+  min-block-size: 48px;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: white;
+  font-weight: 600;
+  line-height: 1.5;
   text-decoration: none;
-  /* Deliberately left wrappable. Pinning labels to one line overflows the card
-     for locales like ru ("Политика конфиденциальности"), which needs more room
-     than a 320px card has — .card-links wraps the row, and a label that still
-     cannot fit breaks rather than spilling. */
-  overflow-wrap: anywhere;
-  /* Text alone gives a 22px tap target, under the 24px floor. The width floor
-     is for Urdu: "رابطہ" sets to 23.33px in the Nastaliq face iOS picks, where
-     Chrome's Naskh gives it more than twice that. Every other locale clears 24
-     on its own (Gujarati is next at 27.16px). */
+}
+
+.store-link svg { flex-shrink: 0; }
+.store-link:hover { background: var(--teal); color: white; }
+
+.card-links, .source-links { font-size: var(--small); }
+
+.card-links a, .source-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 24px;
-  min-width: 24px;
-  transition: color var(--dur-fast) var(--ease-out);
-  position: relative;
-}
-
-.card-link:hover {
-  color: var(--text-primary);
-}
-
-/* Never animated: the ring has to be there the instant focus lands. */
-.card-link:focus-visible {
-  outline: 2px solid var(--text-primary);
-  outline-offset: 3px;
-  border-radius: 2px;
-  color: var(--text-primary);
+  min-block-size: 44px;
 }
 
 .footer {
-  text-align: center;
-  padding: 4rem 0 2rem;
-  border-top: 1px solid var(--card-border);
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-start: clamp(2.25rem, 5vw, 4rem);
+  border-block-start: 1px solid var(--rule);
+  padding-block: 1.2rem 2.5rem;
+  color: var(--secondary);
+  font-size: 0.8125rem;
 }
 
-.copyright {
-  color: var(--text-tertiary);
-  font-size: 0.8rem;
+.source-links { color: var(--body); }
+.source-links strong {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6em;
+}
+.source-links a { color: var(--teal); font-weight: 600; }
+
+@media (max-width: 54rem) {
+  .container { max-inline-size: 38rem; }
+  .identity { flex-basis: 100%; }
+  .app-grid { grid-template-columns: minmax(0, 1fr); }
+  .app-card + .app-card { margin-block-start: 2.5rem; }
 }
 
-/* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+@media (max-width: 36rem) {
+  .identity { align-items: start; flex-direction: column; gap: 0.45rem; }
+  .identity h1 { font-size: 1.6rem; }
+  .identity img { inline-size: 2.25rem; block-size: auto; }
+  .subtitle { flex-basis: auto; }
+  .language-switcher { inline-size: 100%; }
+  select { flex: 1; }
+  .app-heading { margin-block-start: 1.25rem; gap: 0.875rem; }
+  .app-icon { inline-size: 3.75rem; block-size: auto; }
+  .app-heading h2 { font-size: 1.5rem; }
+  .app-tagline { font-size: var(--small); }
+  .version-info { margin-block-start: 1rem; }
+  .actions { align-self: stretch; margin-block-start: 1.25rem; gap: 0.4rem; }
+  .store-link { inline-size: 100%; }
+  .card-links { inline-size: 100%; justify-content: center; gap: 0 1rem; }
+  .app-card + .app-card { margin-block-start: 1.75rem; }
+  .source-links strong { flex-basis: 100%; }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.8s var(--ease-out) forwards;
+/* Give the longest language names the entire row on small handsets. */
+@media (max-width: 23.5rem) {
+  .container { --gutter: clamp(0.625rem, 50% - 8.875rem, 1.125rem); }
+  .language-switcher label { position: absolute; }
+  .language-switcher svg { display: none; }
+  select { padding-inline: 0.2rem; }
 }
 
-/* Spatial motion collapses to a short crossfade. js/main.js checks the same
-   query before it writes its inline card transitions, which would otherwise
-   override anything declared here. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .app-card:hover { transform: none; }
-}
-
-
-/* 2026-09-05: light redesign. Tokens are defined once in ./tokens.css;
-   the original :root values above are reset to the imported palette below. */
-:root {
-  --bg-color: var(--color-paper);
-  --card-bg: var(--color-surface);
-  --card-border: var(--color-rule);
-  --card-divider: var(--color-rule);
-  --text-primary: var(--color-ink);
-  --text-secondary: var(--color-ink-secondary);
-  --text-tertiary: var(--color-ink-tertiary);
-  --status-active: var(--color-available);
-  --status-pending: var(--color-pending);
-}
-body { background: var(--bg-color); color: var(--text-primary); }
-body::before, body::after { content: none; }
-.container { max-width: 1120px; padding: var(--space-2xl) clamp(1rem, 4vw, 3rem); }
-.site-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-lg); text-align: start; margin-block-end: var(--space-2xl); }
-.site-header h1 { font-size: var(--text-xl); line-height: 1.2; margin: 0; }
-.header-link { justify-self: end; align-self: center; display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
-.subtitle { grid-column: 1; max-width: 44ch; font-size: var(--text-lg); line-height: 1.65; color: var(--text-secondary); }
-.language-switcher { align-self: start; justify-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-md) var(--space-lg); min-width: 0; max-width: 100%; }
-.language-switcher[hidden] { display: none; }
-.language-switcher label { color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600; overflow-wrap: anywhere; }
-.language-switcher select { min-height: 44px; inline-size: 20rem; min-inline-size: 0; max-inline-size: 100%; padding: var(--space-sm); font: inherit; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: var(--text-md); line-height: 1.5; color: var(--text-primary); background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-control); cursor: pointer; }
-.language-switcher select:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; }
-.app-grid { display: flex; flex-direction: column; gap: var(--space-2xl); margin: 0; }
-.app-card { container-type: normal; grid-row: auto; overflow: visible; padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; transition: none; }
-.app-card:hover { transform: none; }
-.app-card { display: grid; grid-template-columns: minmax(0, 1fr) 80px; grid-template-rows: auto auto; column-gap: var(--space-2xl); row-gap: var(--space-lg); padding: clamp(1.25rem, 4vw, 3rem); background: var(--card-bg); border: 1px solid var(--card-border); border-radius: var(--radius-card); }
-.app-card:hover { background: var(--card-bg); }
-.app-heading { min-width: 0; }
-.app-card .app-heading { grid-column: 1; grid-row: 1; }
-.app-name { display: block; font-family: var(--font-display); font-style: normal; font-size: var(--text-xl); line-height: 1.25; margin: 0; text-wrap: initial; overflow-wrap: anywhere; }
-.app-card .app-name { font-size: var(--text-display); letter-spacing: -0.035em; }
-.app-tagline { margin-block-start: var(--space-sm); font-size: var(--text-md); line-height: 1.65; color: var(--text-secondary); }
-.app-card .app-tagline { font-size: var(--text-lg); }
-.app-art { display: block; }
-.app-card .app-art { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-.app-icon { display: block; width: 100%; height: auto; border-radius: 22.4%; box-shadow: none; }
-.status-section { display: block; grid-column: auto; grid-row: auto; padding: 0; margin: 0; border-radius: 0; background: none; }
-.app-card .status-section { grid-column: 1; grid-row: 2; }
-.status-header { justify-content: flex-start; gap: var(--space-sm) var(--space-md); margin: 0 0 var(--space-sm); }
-.status-label { font-size: var(--text-sm); text-transform: none; letter-spacing: normal; }
-.status-badge { padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-control); font-size: var(--text-sm); line-height: 1.5; }
-.status-badge.active { border: 0; background: var(--status-active-bg); color: var(--status-active); }
-.status-badge.pending { border: 0; background: var(--status-pending-bg); color: var(--status-pending); }
-.status-text { max-width: 65ch; font-size: var(--text-md); line-height: 1.8; color: var(--text-secondary); }
-.app-card .status-text { margin-block: var(--space-md) var(--space-lg); }
-.version-info { margin-block-start: var(--space-md); font-size: var(--text-sm); gap: var(--space-xs) var(--space-sm); }
-.app-card .version-info { margin: 0; }
-.release-version { font-size: var(--text-lg); font-weight: 700; font-family: var(--font-display); }
-.version-info time { color: var(--text-tertiary); margin-inline-start: var(--space-sm); }
-.store-link { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-md); min-height: 48px; max-width: 100%; padding: var(--space-sm) var(--space-lg); color: var(--color-accent-ink); background: var(--color-accent); border: 2px solid var(--color-accent); border-radius: var(--radius-control); font-size: var(--text-md); font-weight: 600; line-height: 1.5; text-decoration: none; overflow-wrap: anywhere; }
-.store-link [data-store-language] { white-space: nowrap; }
-.store-link:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
-.store-link:active { background: var(--color-accent-hover); }
-.card-links { margin-block-start: var(--space-md); padding: 0; border: 0; gap: var(--space-sm) var(--space-lg); }
-.card-link { min-height: 44px; min-width: 44px; font-size: var(--text-sm); line-height: 1.65; color: var(--color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: none; }
-.card-link:hover, .header-link:hover { color: var(--color-accent-hover); }
-a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-control); }
-.card-link:focus-visible { color: var(--color-accent); outline: 3px solid var(--color-focus); outline-offset: 4px; border-radius: var(--radius-control); }
-.footer { margin-block-start: var(--space-2xl); padding: var(--space-lg) 0 0; text-align: start; border-top: 1px solid var(--card-border); }
-.copyright { font-size: var(--text-sm); line-height: 1.65; }
-@media (max-width: 700px) {
-  .container { padding-block: var(--space-lg); }
-  .site-header { margin-block-end: var(--space-lg); column-gap: var(--space-sm); }
-  .site-header h1 { font-size: var(--text-lg); }
-  .subtitle { grid-column: 1 / -1; font-size: var(--text-md); }
-  .language-switcher { grid-column: 1 / -1; justify-self: start; justify-content: flex-start; flex-direction: column; align-items: stretch; }
-  .app-card { grid-template-columns: minmax(0, 1fr) 64px; gap: var(--space-lg) var(--space-md); }
-  .app-card .app-art { grid-row: 1; align-self: start; }
-  .app-card .app-tagline { font-size: var(--text-md); }
-  .app-card .status-section { grid-column: 1 / -1; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-@media (max-width: 360px) {
-  .language-switcher select { padding-inline: var(--space-xs); }
-  .app-card { grid-template-columns: minmax(0, 1fr) 48px; column-gap: 0.75rem; }
-  .app-card .app-name { font-size: 1.75rem; }
+@media (forced-colors: active) {
+  .store-link { border: 1px solid ButtonText; }
 }

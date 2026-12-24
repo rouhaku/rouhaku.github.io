@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 224">
+  <defs>
+    <linearGradient id="sky" x2=".1" y2="1">
+      <stop stop-color="#f89570"/><stop offset=".8" stop-color="#ffe8b2"/>
+    </linearGradient>
+    <g id="house">
+      <path fill="#ffe2af" d="M0 4h40v21H0z"/><path fill="#e59169" d="M0 7h17v18H0z"/>
+      <path fill="#ad4e3d" d="M-3 8 5-1h28l10 9z"/>
+      <path fill="#76404b" d="M-3 8 5-1l8 9zM3 13h4v6H3zm7 0h4v6h-4zm11 0h6v6h-6zm9 0h6v6h-6z"/>
+    </g>
+    <path id="gull" d="M-10-3Q-4-4 0 1 3-5 11-6Q4-3 0 4-4-1-10-3"/>
+    <g id="mast" stroke="#42364a">
+      <path d="M0 0v120" stroke-width="5"/>
+      <path d="M-16 8h32m-28 10h25m-24-13v5m20-5v5m-13 6v4m10-4v4" fill="none" stroke-width="2.8"/>
+    </g>
+    <g id="arc" fill="none" stroke="#fff8d3" stroke-width="4" stroke-linecap="round">
+      <path d="M17-16q13 16 0 32m11-42q21 26 0 52m11-62q29 36 0 72"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v224H0z"/>
+  <circle fill="#fff4c9" cx="168" cy="89" r="51"/>
+  <path fill="#ffe3b4" d="M0 41h47q4-7 19-4 9-15 24-8 15-14 31 4 11 0 13 5h19l50 4-88 2H0zm239 25h42q11-14 22-6 6-10 15-7 11-13 23-2 15-3 16 8 8-2 13 4h8l20 4-140 2zm-140 45h29l53 4H68zm377-17 50-4q6-13 23-10 13-17 25-9 11-13 23-12 15-10 27 9h16v27z"/>
+  <path fill="#f0a078" d="m0 105 36-10 19 3 14-6 29 7 42 21 43 6 24-7 19 1 54-14 68 11 23-7 17 3 32-15 14-2 15-9 25 5 40 9 40-1 37-14 43 6 30-10v81H0z"/>
+  <path fill="#d37c64" d="m0 104 38 9 36 1 51 18 61 4 44-4 33-11 22 2 20 7 37-5 11 2 67-12 25-9 36 11 40-1 15-6 24 6 53-17 27 2v66H0z"/>
+  <path fill="#985761" d="m0 117 28 3 17 7 31 4 58 17 30 5h76l28-8 31 2 22-6 25 2 66-22h42l21 8 41-6 20 4 45-4 17-6 14-1 28-9v67H0z"/>
+  <path fill="#ffc788" d="M0 152h390v72H0z"/>
+  <path fill="#ffecac" d="M92 153h123l-46 4 22 2-70 1 17-3zm22 11h55l48 3-65 1zm36 7h41l-13 2h-19z"/>
+  <g fill="#462f42">
+    <use href="#gull" transform="translate(243 47) rotate(-12) scale(.9)"/>
+    <use href="#gull" transform="translate(274 35) scale(.69)"/>
+    <use href="#gull" transform="translate(265 55) scale(.54)"/>
+  </g>
+  <!-- Transmission tower above the harbour -->
+  <g transform="translate(443 56)">
+    <use href="#arc"/><use href="#arc" transform="scale(-1 1)"/>
+    <g stroke="#803f3e" fill="none" stroke-width="3">
+      <path d="M0 0v33m-5-2-7 48-17 51M5 31l7 48 17 51"/>
+      <path d="m-5 33 13 16-17 14 21 16-31 21 42 18m-18-85L-8 49 9 63l-21 16 31 21-42 18" stroke-width="2"/>
+    </g>
+    <path fill="#ef6940" d="M-2 0h4v31h-4zm-12 25h28v10h-28zM-20 73h40v9h-40z"/>
+    <path fill="#fff1cc" d="M-14 25h28v4h-28zm-6 48h40v4h-40z"/>
+    <path stroke="#4c3542" stroke-width="3" d="M-16 35h32m-39 47h46"/>
+    <circle fill="#7e3534" r="7"/><circle fill="#fff7ce" r="3.5"/>
+  </g>
+  <g fill="#683f4c">
+    <path d="M0 124q33-1 48 15 43 1 58 17H0zm640 1q-41-5-66 13l-31-1q-44 1-61 10l-46 2-43 1-40 8-82 4-22 7h391Z"/>
+    <path d="M252 168h79v2h-79zm9-7h3v8h-3zm47-4h10v9h-10z"/>
+  </g>
+  <g>
+    <use href="#house" transform="translate(51 159) scale(.8)"/><use href="#house" transform="translate(148 182) scale(.69)"/>
+    <use href="#house" transform="translate(338 154) scale(.68)"/><use href="#house" transform="translate(366 158) scale(.7)"/>
+    <use href="#house" transform="translate(472 148) scale(.76)"/><use href="#house" transform="translate(522 143) scale(.66)"/>
+    <use href="#house" transform="translate(552 147) scale(.8)"/><use href="#house" transform="translate(561 165)"/>
+    <use href="#house" transform="translate(423 154) scale(1.25)"/><use href="#house" transform="translate(387 162)"/>
+    <use href="#house" transform="translate(294 172)"/><use href="#house" transform="translate(490 157) scale(1.5)"/>
+    <use href="#house" transform="translate(337 176) scale(1.8)"/><use href="#house" transform="translate(408 183) scale(1.4)"/>
+  </g>
+  <path fill="#593747" d="m0 141 28 7 28 20 18 1 36 15 28 1 66 21 42-6 28-11 46-4 60 21 50-4 36-17 15 2 37-7 30-14 13 4 22-8 17 4 40-25v83H0z"/>
+  <use href="#house" transform="translate(66 185) scale(1.85)"/><use href="#house" transform="translate(221 195) scale(1.28)"/>
+  <use href="#house" transform="translate(505 187) scale(2.1)"/>
+  <use href="#mast" transform="translate(58 76)"/><use href="#mast" transform="translate(193 151) scale(.57)"/>
+  <use href="#mast" transform="translate(601 70) scale(1.25)"/>
+  <g fill="none" stroke="#433143" stroke-width="1.6">
+    <path d="M-10 63q26 15 57 21 42 58 140 72m-197-98q39 21 78 26 37 52 131 72M-9 82l59 12q39 54 141 71M588 81q-42 53-168 95m192-95q-43 48-158 87m119-70q-56 54-142 82M588 81l78-39m-54 39 61-40"/>
+  </g>
+  <path fill="#302d3b" d="m0 160 25 15 31 10 69 31 22-1 22 9H0zm241 64 53-25h78l29 19 61-21 29 8 8 8 56-7 41-24 25-25 19-1v68z"/>
+</svg>

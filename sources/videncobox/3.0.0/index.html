@@ -63,7 +63,7 @@
         <header class="source-header">
             <a href="../../../#videncobox">Way Works</a>
             <h1>VidEncoBox 3.0.0</h1>
-            <p>FFmpeg 9.1 and LAME 3.100 source materials for build <bdi>202612201138</bdi>.</p>
+            <p>FFmpeg 9.1 and LAME 3.100 source materials for builds <bdi>202612211840</bdi> and <bdi>202612201138</bdi>.</p>
             <nav aria-label="Other VidEncoBox version">
                 <ul class="source-links"><li><a href="../2.1.1/">VidEncoBox 2.1.1 source materials</a></li></ul>
             </nav>
@@ -83,11 +83,17 @@
                 <p>Extract the archive and follow <code>README-LGPL.md</code>. On macOS with Xcode, the included <code>build-libraries.sh</code> builds arm64 libraries locally from the FFmpeg and LAME source directories you supply, including directories you have modified.</p>
                 <p>To use the resulting libraries in an iOS app, link them in an Xcode project you are authorized to build, and use that project’s usual signing and provisioning for device builds. The App Store app is distributed as a separate signed build.</p>
                 <h3>Verify the download and the framework inputs</h3>
-                <p>The <a href="source-map.json">source map</a> records the archive size, SHA-256 and member hashes. Its <code>frameworkSHA256</code> values identify the six unsigned iPhoneOS arm64 framework binaries used as build inputs. These are pre-signing hashes. The signed binaries in the App Store IPA can have different file hashes. See the <a href="source-map.schema.json">source-map schema</a>.</p>
+                <p>Both builds use the same FFmpeg and LAME libraries. The archive was prepared for build 202612201138 and also applies to build 202612211840. Its README and release settings retain the original build number.</p>
+                <ul class="source-links">
+                    <li><a href="source-map-202612211840.json">Source map for 202612211840</a></li>
+                    <li><a href="source-map.json">Source map for 202612201138</a></li>
+                </ul>
+                <p>Each source map records the archive size, SHA-256 and member hashes. Its <code>frameworkSHA256</code> values identify the six unsigned iPhoneOS arm64 framework binaries used as build inputs. These are pre-signing hashes. The signed binaries in the App Store IPA can have different file hashes. See the <a href="source-map.schema.json">source-map schema</a>.</p>
                 <p>For questions or help obtaining these materials, use the <a href="https://forms.gle/36QmfxV3Cooq11uP8">VidEncoBox contact form</a>.</p>
                 <div lang="ja">
                     <h3>日本語でのご案内</h3>
-                    <p>VidEncoBox 3.0.0（ビルド 202612201138）が使用する FFmpeg 9.1 と LAME 3.100 の資料です。適用ライセンスは FFmpeg が GNU LGPL 2.1 以降、LAME が GNU LGPL 2.0 以降です。ライセンス全文とローカルビルド手順はアーカイブに含まれています。</p>
+                    <p>VidEncoBox 3.0.0（ビルド 202612211840、202612201138）が使用する FFmpeg 9.1 と LAME 3.100 の資料です。適用ライセンスは FFmpeg が GNU LGPL 2.1 以降、LAME が GNU LGPL 2.0 以降です。ライセンス全文とローカルビルド手順はアーカイブに含まれています。</p>
+                    <p>両ビルドで同じライブラリを使用しています。ダウンロードは共通です。アーカイブの README とビルド設定には、初回作成時の番号 202612201138 が記載されています。照合には <a href="source-map-202612211840.json">202612211840 の対応表</a>または <a href="source-map.json">202612201138 の対応表</a>をご利用ください。</p>
                     <p>改変したライブラリは、ビルド権限のある Xcode プロジェクトに組み込み、そのプロジェクトの通常の署名とプロビジョニングで検証してください。App Store 版は別途署名された配布物です。資料の入手や内容については <a href="https://forms.gle/36QmfxV3Cooq11uP8">お問い合わせフォーム</a>をご利用ください。</p>
                 </div>
             </section>
